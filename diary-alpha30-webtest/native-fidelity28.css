@@ -159,3 +159,9 @@ body.dark .colorNotesTitle,body[data-theme="dark"] .colorNotesTitle{background-i
 #draw29 #drawCanvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:white;border:1px solid var(--border);border-radius:14px;touch-action:none;margin:12px 0}
 #draw29 #drawPalette{display:flex;gap:7px;margin:12px 0}#draw29 #drawPalette button{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--border);color:white;font-weight:bold}#draw29 #drawPalette button[aria-pressed=true]{outline:2px solid var(--forest);outline-offset:2px}
 #draw29 #drawWidth{width:100%}#draw29 #drawList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#draw29 #drawList[hidden],#draw29 #drawEditor[hidden]{display:none!important}#draw29 .drawCard{display:grid;gap:8px;min-width:0;padding:8px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:14px}#draw29 .drawCard canvas{width:100%;border-radius:8px}#draw29 .drawCard strong{overflow-wrap:anywhere}#draw29 #drawEditor .fieldinput{margin-top:10px}#draw29 #drawEditor .hrow{margin-top:10px}
+
+/* Equal menu icon frames, independent of the text and theme. */
+#other .addonsList .addonIcon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;line-height:1;font-size:28px;overflow:visible}
+#other .addonsList .addonIcon .stickyStack{width:32px;height:32px}
+#other .addonsList .addonIcon svg{display:block;width:30px;height:30px}
+#diaryLinksPanel .diaryLink img{width:44px;height:44px;flex:0 0 44px;border-radius:12px;object-fit:cover}

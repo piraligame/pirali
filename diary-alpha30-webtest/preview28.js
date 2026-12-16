@@ -35,6 +35,12 @@ function init(){
    make('\u270F\uFE0F','\u10ee\u10d0\u10e2\u10d5\u10d0','', 'draw29'),
    make('◷','საათობრივი განრიგი','24-საათიანი დღის სია','hours28'),
    by('journalOpen()'),clock,by("show('joker')"),compass].filter(Boolean));
+  const tiles=other.querySelectorAll('.addonTile');
+  const clockSvg='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 8v8h7"/></svg>';
+  const alarmSvg='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 10v7l4 2M8 5L4 9m20-4 4 4M9 26l-2 3m16-3 2 3"/></svg>';
+  if(tiles[2])tiles[2].querySelector('.addonIcon').innerHTML=clockSvg;
+  if(tiles[4])tiles[4].querySelector('.addonIcon').innerHTML=alarmSvg;
+
   document.querySelector('#other .addonFuture')?.remove();
  }
  const backup=document.querySelector('#settings button[onclick="exportData()"]');
