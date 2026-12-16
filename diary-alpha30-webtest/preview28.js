@@ -27,9 +27,12 @@ function init(){
   };
   const clock=by("show('clock')");
   if(clock){const el=clock.querySelector('strong');el.removeAttribute('data-v13');el.textContent='მაღვიძარა'}
+  const diary=by('journalOpen()');
+  if(diary)diary.querySelector('.addonIcon').textContent='\uD83D\uDCD3';
   const compass=document.querySelector('#other > button.addonTile');
   other.replaceChildren(...[
    make('▤','ფერადი ნოუთები','ფერადი ბარათები და ჭიკარტი','notes28'),
+   make('\u270F\uFE0F','\u10ee\u10d0\u10e2\u10d5\u10d0','', 'draw29'),
    make('◷','საათობრივი განრიგი','24-საათიანი დღის სია','hours28'),
    by('journalOpen()'),clock,by("show('joker')"),compass].filter(Boolean));
   document.querySelector('#other .addonFuture')?.remove();

@@ -154,3 +154,8 @@ body.dark .colorNotesTitle,body[data-theme="dark"] .colorNotesTitle{background-i
 .stickyStack i:nth-child(3):before{content:"";position:absolute;left:5px;right:5px;top:6px;height:2px;background:#986e32;border-radius:1px;box-shadow:0 5px #986e32}
 .stickyStack i:nth-child(3):after{content:"";position:absolute;right:0;bottom:0;width:6px;height:6px;background:#d9a746;clip-path:polygon(0 0,100% 0,0 100%)}
 @media(forced-colors:active){.colorNotesTitle{-webkit-text-fill-color:currentColor;background:none}}
+
+/* Drawing only: restore 0.29 sketch page in web preview. */
+#draw29 #drawCanvas{display:block;width:100%;height:auto;aspect-ratio:4/3;background:white;border:1px solid var(--border);border-radius:14px;touch-action:none;margin:12px 0}
+#draw29 #drawPalette{display:flex;gap:7px;margin:12px 0}#draw29 #drawPalette button{flex:1;min-width:0;height:34px;border-radius:10px;border:1px solid var(--border);color:white;font-weight:bold}#draw29 #drawPalette button[aria-pressed=true]{outline:2px solid var(--forest);outline-offset:2px}
+#draw29 #drawWidth{width:100%}#draw29 #drawList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#draw29 #drawList[hidden],#draw29 #drawEditor[hidden]{display:none!important}#draw29 .drawCard{display:grid;gap:8px;min-width:0;padding:8px;text-align:left;background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:14px}#draw29 .drawCard canvas{width:100%;border-radius:8px}#draw29 .drawCard strong{overflow-wrap:anywhere}#draw29 #drawEditor .fieldinput{margin-top:10px}#draw29 #drawEditor .hrow{margin-top:10px}
