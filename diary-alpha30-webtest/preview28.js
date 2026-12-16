@@ -17,6 +17,12 @@ function init(){
   const make=(icon,label,sub,target)=>{
    const b=document.createElement('button');b.type='button';b.className='addonTile';
    b.innerHTML='<span class="addonIcon">'+icon+'</span><span class="addonCopy"><strong>'+label+'</strong><small>'+sub+'</small></span><span class="addonArrow">›</span>';
+   if(target==='notes28'){
+    b.classList.add('colorNotesTile');
+    const icon=b.querySelector('.addonIcon');
+    icon.innerHTML='<span class="stickyStack" aria-hidden="true"><i></i><i></i><i></i></span>';
+    b.querySelector('strong').classList.add('colorNotesTitle');
+   }
    b.onclick=()=>show(target);return b;
   };
   const clock=by("show('clock')");
@@ -36,6 +42,7 @@ function init(){
  const main=document.querySelector('main');
  const n=document.createElement('section');n.id='notes28';n.className='page';
  n.innerHTML='<div class="addonBack"><button class="secondary" onclick="show(\'other\')">‹ სხვა</button></div><div class="hrow"><h1 class="h1">ფერადი ნოუთები</h1><button class="primary" onclick="d28NewNote()">+ ახალი</button></div><input id="note28search" class="fieldinput" placeholder="ნოუთების ძიება..." oninput="d28RenderNotes()" type="search"><div id="note28cards" class="d28notes"></div><article class="panel" id="note28editor" hidden><h2>ფერადი ნოუთი</h2><input id="note28title" class="fieldinput" placeholder="სათაური" maxlength="180"><textarea id="note28body" class="fieldinput" rows="7" maxlength="30000" placeholder="ჩანაწერი"></textarea><div id="note28colors" class="d28colors"></div><label class="field" for="note28folder">საქაღალდე</label><select id="note28folder" class="fieldinput"><option>პირადი</option><option>სამუშაო</option><option>ოჯახი</option><option>იდეები</option><option>სხვა</option></select><label><input id="note28pin" type="checkbox"> 📌 დამაგრება</label><div class="hrow"><button class="primary" onclick="d28SaveNote()">შენახვა</button><button class="secondary" onclick="d28CloseNote()">დახურვა</button><button id="note28delete" class="secondary" onclick="d28DeleteNote()" hidden>წაშლა</button></div></article>';
+ n.querySelector('h1').classList.add('colorNotesTitle');
  main.append(n);
  const h=document.createElement('section');h.id='hours28';h.className='page';
  h.innerHTML='<div class="addonBack"><button class="secondary" onclick="show(\'other\')">‹ სხვა</button></div><h1 class="h1">საათობრივი განრიგი</h1><p class="muted tiny">24 საათის საქმეები. ფონური შეხსენებები გარანტირებულია მხოლოდ Android აპში, არა ბრაუზერში.</p><article class="panel"><label class="field">თარიღი</label><input type="date" id="hours28date" class="fieldinput" onchange="d28HourDate(this.value)"><label class="field">სათაური</label><input id="hours28title" class="fieldinput" placeholder="საქმის სათაური" maxlength="200"><label class="field">დრო</label><input type="time" id="hours28time" class="fieldinput" value="12:00"><button class="primary" onclick="d28SaveHour()">+ დამატება / შენახვა</button><button class="secondary" onclick="d28ResetHour()">გაუქმება</button></article><div id="hours28list"></div>';

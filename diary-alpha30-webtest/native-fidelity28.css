@@ -141,3 +141,16 @@ body.v21Annual #calendar .tabs button{padding:5px 2px}
   #other .addonCopy strong{font-size:15px}
   #cal28list .d28task{grid-template-columns:55px 19px minmax(0,1fr);gap:5px}
 }
+
+/* Colored notes: rainbow title and stacked sticky-note emblem. */
+.colorNotesTitle{color:#8b4db2!important;background:linear-gradient(100deg,#a84187 0%,#7951b5 24%,#2465ae 50%,#087e71 76%,#9a6814 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;width:fit-content}
+body.dark .colorNotesTitle,body[data-theme="dark"] .colorNotesTitle{background-image:linear-gradient(100deg,#ff9ec9 0%,#c6a7ff 25%,#8fc5ff 50%,#7ae4cc 75%,#ffd477 100%)}
+#other .colorNotesTile .addonIcon{display:grid;place-items:center;overflow:visible}
+.stickyStack{display:block;position:relative;width:32px;height:32px;isolation:isolate}
+.stickyStack i{position:absolute;width:22px;height:23px;border-radius:4px;box-shadow:0 1px 3px #0002;display:block}
+.stickyStack i:nth-child(1){background:#b89cf3;left:2px;top:3px;transform:rotate(-15deg)}
+.stickyStack i:nth-child(2){background:#78d6c3;left:9px;top:3px;transform:rotate(13deg)}
+.stickyStack i:nth-child(3){background:#ffdf72;left:6px;top:7px;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,100% 73%,73% 100%,0 100%)}
+.stickyStack i:nth-child(3):before{content:"";position:absolute;left:5px;right:5px;top:6px;height:2px;background:#986e32;border-radius:1px;box-shadow:0 5px #986e32}
+.stickyStack i:nth-child(3):after{content:"";position:absolute;right:0;bottom:0;width:6px;height:6px;background:#d9a746;clip-path:polygon(0 0,100% 0,0 100%)}
+@media(forced-colors:active){.colorNotesTitle{-webkit-text-fill-color:currentColor;background:none}}
