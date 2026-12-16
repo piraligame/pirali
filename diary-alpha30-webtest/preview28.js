@@ -63,7 +63,7 @@ function init(){
  const listing=document.createElement('article');listing.className='panel';listing.id='cal28list';cal.append(listing);
 }
 const idsafe=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
-function noteColors(){g('note28colors').innerHTML=colors.map((c,i)=>'<button class="d28swatch '+(i===noteColor?'selected':'')+'" type="button" style="background:'+c+'" onclick="d28PickColor('+i+')">'+(i===noteColor?'✓':'')+'</button>').join('')}
+function noteColors(){g('note28colors').innerHTML=colors.map((c,i)=>'<button class="d28swatch '+(i===noteColor?'selected':'')+'" type="button" data-note-color="'+i+'" onclick="d28PickColor('+i+')">'+(i===noteColor?'✓':'')+'</button>').join('')}
 window.d28PickColor=i=>{noteColor=i;noteColors()};
 window.d28NewNote=()=>{noteId=null;noteColor=0;g('note28title').value='';g('note28body').value='';g('note28pin').checked=false;g('note28folder').value='პირადი';g('note28delete').hidden=true;noteColors();g('note28editor').hidden=false;g('note28title').focus()};
 window.d28OpenNote=id=>{const n=notes.find(x=>x.id===id);if(!n)return;noteId=id;noteColor=n.color||0;g('note28title').value=n.title;g('note28body').value=n.body;g('note28pin').checked=n.pinned;g('note28folder').value=n.folder||'პირადი';g('note28delete').hidden=false;noteColors();g('note28editor').hidden=false};
@@ -76,7 +76,7 @@ window.d28SaveNote=()=>{
 window.d28DeleteNote=()=>{if(!confirm('წავშალოთ ნოუთი?'))return;notes=notes.filter(x=>x.id!==noteId);store(keyNotes,notes);d28CloseNote();d28RenderNotes()};
 window.d28RenderNotes=()=>{
  const q=g('note28search').value.toLocaleLowerCase(),filtered=notes.filter(n=>(n.title+' '+n.body).toLocaleLowerCase().includes(q)).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.at-a.at);
- g('note28cards').innerHTML=filtered.map(n=>'<button class="d28note" style="border-color:'+colors[n.color]+'" onclick="d28OpenNote(\''+esc(n.id)+'\')"><strong>'+esc(n.title||'ჩანაწერი')+'</strong><small>'+esc(n.body).slice(0,200)+'</small><span>'+(n.pinned?'📌 ':'')+new Date(n.at).toLocaleDateString('ka-GE')+' · '+esc(n.folder||'პირადი')+'</span></button>').join('')||'<p class="muted tiny">ნოუთები ჯერ არ არის.</p>';
+ g('note28cards').innerHTML=filtered.map(n=>'<button class="d28note" data-note-color="'+Math.max(0,Math.min(6,Number(n.color)||0))+'" onclick="d28OpenNote(\''+esc(n.id)+'\')"><strong>'+esc(n.title||'ჩანაწერი')+'</strong><small>'+esc(n.body).slice(0,200)+'</small><span>'+(n.pinned?'📌 ':'')+new Date(n.at).toLocaleDateString('ka-GE')+' · '+esc(n.folder||'პირადი')+'</span></button>').join('')||'<p class="muted tiny">ნოუთები ჯერ არ არის.</p>';
 };
 window.d28HourDate=x=>{if(/^\d{4}-\d{2}-\d{2}$/.test(x)){hourDate=x;d28RenderHours()}};
 window.d28ResetHour=()=>{hourId=null;g('hours28title').value='';g('hours28time').value='12:00'};
