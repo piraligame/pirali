@@ -1,4 +1,4 @@
-<!doctype html><html lang=ka><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ფირალის გზა • გურია</title>
+<!doctype html><html lang=ka><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ფირალი • 101 მარტივი თამაში</title>
 <style>
 @font-face{font-family:g;src:url(title.woff)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}body{margin:0;background:#091510;color:#fff2d2;font-family:system-ui,sans-serif;text-align:center}main{isolation:isolate;position:relative;overflow:hidden;width:min(100vw,61dvh);height:100dvh;margin:auto;container-type:size;background:#254332;box-shadow:0 0 90px black}
 #bg,#screen,.shade,#particles{position:absolute;inset:0}#bg{background:center/cover;transition:background-image .5s}#particles{pointer-events:none;overflow:hidden}.shade{background:linear-gradient(#101a1d99,transparent 35%,transparent 51%,#071913e8 95%)}#particles i{position:absolute;background:#ffe692;width:4px;height:4px;border-radius:50%;box-shadow:0 0 8px 2px #ffe779;animation:float 7s infinite ease-in-out}@keyframes float{0%,100%{opacity:0;transform:translateY(30px)}50%{opacity:.95;transform:translate(16px,-55px)}}
@@ -29,15 +29,14 @@ function fx(freq=480,len=.08){if(!state.sound)return;try{ctx??=new AudioContext;
 for(let i=0;i<24;i++)$('particles').insertAdjacentHTML('beforeend','<i style="left:'+Math.random()*100+'%;top:'+Math.random()*98+'%;animation-delay:-'+Math.random()*7+'s"></i>')
 function after(ms,f){let k=token;setTimeout(()=>{if(k===token)f()},ms)}
 function btn(s,f,c=''){return '<button class="'+c+'" onclick="'+f+'">'+s+'</button>'}
-function view(html,top='',back='home()'){token++;$('bg').style.backgroundImage='url('+(['valley','night','valley','night','dawn','dawn'][n])+'.webp)';screenEl.innerHTML=html;$('nav').innerHTML=(top?btn(icon('back'),back):btn('☷','route()'))+'<b>'+(top||'გურია　 ◆　'+state.best+' / 6')+'</b>'+btn(icon(state.sound?'on':'off'),'sound(this)');$('nav').firstChild.ariaLabel=top?'უკან':'მარშრუტი';$('nav').lastChild.ariaLabel='ხმა'}
+function view(html,top='',back='home()'){token++;$('nav').className='';$('bg').style.backgroundImage='url('+(['valley','night','valley','night','dawn','dawn'][n])+'.webp)';screenEl.innerHTML=html;$('nav').innerHTML=(top?btn(icon('back'),back):btn('☷','route()'))+'<b>'+(top||'გურია　 ◆　'+state.best+' / 6')+'</b>'+btn(icon(state.sound?'on':'off'),'sound(this)');$('nav').firstChild.ariaLabel=top?'უკან':'მარშრუტი';$('nav').lastChild.ariaLabel='ხმა'}
 function sound(el){state.sound=!state.sound;el.innerHTML=icon(state.sound?'on':'off');fx();save()}
 function card(h){return '<section class="card">'+h+'</section>'}
 function hero(style){return '<img draggable=false id="man" class="hero" src="hero.webp" style="'+style+'">'}
-function home(){view('<div class="cover"></div><div class="title"><h1>ფირალის<br><span>გზა</span></h1><div class="orn">გურია • 11 თამაში</div></div><div class="foot">'+btn(state.best===6&&phase===4?'გზა გავლილია　✓':n||phase?'გაგრძელება　›':'გზის დაწყება　›','play()','gold')+'<div class="row">'+btn('გზის რუკა','route()')+btn('ფაქტები　'+state.best+'/6','book()')+'</div></div>')}
 function route(){view(card('<h2>გზის რუკა</h2><small>გურია • ექვსი გაჩერება</small>'+stages.map(([s],i)=>'<button class="line" '+(i>state.best?'disabled':'')+' onclick="choose('+i+')"><span>'+(i+1)+'　'+s+'</span><small>'+(state.stars[i]?'★'.repeat(state.stars[i]):i===state.best?'▶':'◇')+'</small></button>').join('')+'<p class="note">გახსნილ თავზე შეხებით მას ხელახლა გაივლი</p>'),'მოგზაურობა')}
-function choose(i){if(n!==i||phase===4){n=i;phase=0;state.locks=[]}save();play()}
+function choose(i){if(n!==i||phase===4){state.paid='';n=i;phase=0;state.locks=[]}save();play()}
 function book(){view(card('<h2>ფაქტების რვეული</h2>'+(state.best?stages.slice(0,state.best).map(([s,,,fact])=>'<div class="paper"><h3>'+s+'</h3><p>'+fact+'</p></div>').join(''):'<p>გადადი პირველ ხიდზე და გახსენი პირველი ჩანაწერი.</p>')+'<small>წყაროები</small><a target="_blank" rel="noopener" href="https://mematiane.ge/product-details.php?id=5087">მემატიანე • სიმონა დოლიძე</a><a target="_blank" rel="noopener" href="https://geonecropol.ge/simona-dolize/">სიმონას ბიოგრაფია</a><a target="_blank" rel="noopener" href="https://georgia.travel/regions/guria">Georgia Travel • გურია</a>'),'ისტორია')}
-function next(p){phase=p;save();fx();play()}
+function next(p){state.paid='';phase=p;save();fx();play()}
 function play(){if(phase===0)view('<div class="intro"></div>'+'<section class="card story"><small>თავი '+(n+1)+'　◆　გამოგონილი ამბავი</small><h2>'+stages[n][0]+'</h2><p>'+stages[n][4]+'</p><small>'+[1,2,3].map(label).join('　›　')+'</small>'+btn(label(1)+'　›','next(1)','gold')+'</section>','წითელი ძაფი');else if(phase===4)finish();else plan[n][phase-1]()}
 </script>
 <style>
@@ -57,7 +56,7 @@ $('msg').textContent=done?'✓ სწორია!':full?'შეცვალე 
 $('keys').innerHTML=letters.map((l,i)=>'<button class="key" '+(full||slots.includes(i)?'disabled':'')+'>'+l+'</button>').join('')
 Array.from($('keys').children).forEach((b,i)=>b.onclick=()=>{slots[slots.indexOf(-1)]=i;fx();paint()})
 $('help').style.width='100%';$('help').innerHTML=done?btn(label(2)+'　›','next(2)','gold'):'<div class="row"><button id="hint">▶ ასოს გახსნა</button><button id="clear">გასუფთავება</button></div><p class="note" style="margin-top:1.4cqh">ტესტში მინიშნება უფასოა</p>'
-if(done){fx(900);return}
+if(done){reward();fx(900);return}
 $('clear').onclick=()=>{slots=slots.map((v,i)=>state.locks.includes(i)?v:-1);paint()}
 $('hint').onclick=()=>{let i=slots.findIndex((v,i)=>letters[v]!==word[i]),j=letters.findIndex((l,k)=>l===word[i]&&(!slots.includes(k)||word[slots.indexOf(k)]!==l));if(slots.includes(j))slots[slots.indexOf(j)]=-1;slots[i]=j;state.locks.push(i);save();fx(780);paint()}
 }paint()}
@@ -99,7 +98,7 @@ b.onpointerdown=e=>{if(busy||started)return;b.setPointerCapture(e.pointerId);sta
 b.onpointerup=b.onpointercancel=b.onlostpointercapture=drop
 function drop(){if(!started||busy)return;started=0;busy=true;fx(160,.27);pole.style.transition='transform .48s ease-in';pole.style.transform='rotate(90deg)'
 after(510,()=>{if(length<gap||length>gap+width){miss++;$('tip').textContent=length<gap?'მოკლეა • ცოტა დიდხანს გეჭიროს':'გრძელია • ცოტა ადრე აუშვი';b.textContent='თავიდან';pole.style.transform='rotate(152deg)';after(540,()=>{pole.style.transition='none';pole.style.height='5%';pole.style.transform='none';busy=false;b.textContent='გეჭიროს';if(miss>=2)$('explain').textContent='მორი ახლა უფრო ნელა იზრდება'});return}
-fx(880);b.textContent='გზა ხსნილია!';man.className='hero walk';man.style.transition='left 1.4s linear';man.style.left=target*100+'%';state.stars[n]=Math.max(state.stars[n]||0,miss===0?3:miss<3?2:1);state.best=Math.max(n+1,state.best);phase=4;save();after(1510,finish)})}}
+reward();fx(880);b.textContent='გზა ხსნილია!';man.className='hero walk';man.style.transition='left 1.4s linear';man.style.left=target*100+'%';state.stars[n]=Math.max(state.stars[n]||0,miss===0?3:miss<3?2:1);state.best=Math.max(n+1,state.best);phase=4;save();after(1510,finish)})}}
 function finish(){view(card('<div class="seal">ფ</div><small>გავლილია　◆　'+(n+1)+' / 6</small><h2>'+stages[n][0]+'</h2><h2 style="color:#ffc457">'+'★'.repeat(state.stars[n]||1)+'</h2><div class="paper"><h3>ისტორიის რვეული</h3><p>'+stages[n][3]+'</p></div>'+(n===5?'<p>სამივე სამშვიდობოს გავიდა. ნიკომ წითელი ძაფი სიმონას მაჯაზე შეაბა. პირველი ამბავი დასრულდა.</p>':'')+btn(n===5?'გზის რუკა':stages[n+1][0]+'　›',n===5?'route()':'choose('+(n+1)+')','gold')+btn('თავიდან გავლა','choose('+n+')')), 'ფირალის გზა')}
 </script><style>
 .board .tile{background:linear-gradient(135deg,#976339,#492919);border:2px solid #c38d53;color:#ffdc99;font:7cqw g;transition:background .18s}
@@ -123,7 +122,7 @@ const names={quiz:'გამოცანა',road:'ბილიკი',bridge:'�
 function label(p){return names[plan[n][p-1].name]}
 function advance(){if(phase<3)next(phase+1);else complete(3)}
 function complete(stars){state.stars[n]=Math.max(state.stars[n]||0,stars);state.best=Math.max(n+1,state.best);phase=4;save();finish()}
-function clearGame(){fx(850);$('action').innerHTML=btn((phase===3?'თავის დასრულება':label(phase+1))+'　›','advance()','gold')}
+function clearGame(){reward();fx(850);$('action').innerHTML=btn((phase===3?'თავის დასრულება':label(phase+1))+'　›','advance()','gold')}
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 const glyphs=['M20 42Q8 14 49 10Q51 47 20 42M11 52L39 22','M8 39L24 12L41 39ZM30 22L40 9L55 39H41M9 48H54','M12 12H48V36Q44 46 30 53Q16 46 12 36ZM30 19V40M21 28H39','M8 15H52V45H8ZM9 16L30 33L51 16','M8 26A13 13 0 1 0 34 26A13 13 0 1 0 8 26M34 26H53V36M44 26V33','M30 8L37 23L54 25L42 37L45 53L30 44L15 53L18 37L6 25L23 23Z']
 function mark(i){return '<svg viewBox="0 0 60 60"><path stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" d="'+glyphs[i]+'"/></svg>'}
@@ -202,5 +201,70 @@ draw()}
 </script>
 <script>
 if(state.edition!==2){state.edition=2;phase=0;state.locks=[];save()}
-home()
-</script></html>
+</script><style>
+#screen .fresh{position:absolute;inset:0;background:linear-gradient(#03bdda 0%,#59cdf5 44%,#126163 79%,#05272e)}
+.splash{position:absolute;inset:7% 0 auto;height:70%;background:url(cover.webp) center top/100% min(150cqw,78cqh) no-repeat;mask-image:linear-gradient(transparent,black 5%,black 82%,transparent)}
+nav.brand{top:max(1.4cqh,env(safe-area-inset-top))}nav.brand b{font:5.3cqw g;color:#fff3bf;background:linear-gradient(#a72f15,#761610);border:2px solid #ffdf78;box-shadow:0 3px #602113;line-height:1.1;padding:1.1cqw 7cqw}
+nav.brand button,.fresh button:not(.gold){background:linear-gradient(#166481,#073552);border-color:#aeeffa;box-shadow:0 3px #062238,inset 0 2px 2px #bbffff52}
+.fresh .foot{bottom:max(2.1cqh,env(safe-area-inset-bottom));gap:1.1cqh}
+.fresh .gold{border-radius:30px;min-height:7cqh;padding:1.3cqh;background:linear-gradient(#ffed88,#ffb019);border:2px solid #fff5bc;font-size:5.3cqw}
+.fresh small{font-size:3.25cqw;color:#fff8d8;text-shadow:0 1px 4px #000}
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:1cqh 2cqw;width:92%}
+.dock button{font-size:3.65cqw;padding:.8cqh 1cqw;min-height:5.4cqh}
+.scrollcard{max-height:81cqh}
+.friend,.portraitline{display:flex;align-items:center;width:100%;gap:3cqw;text-align:left;text-decoration:none;padding:2cqw;border-radius:14px;background:#08231e;border:1px solid #deae5255;font-weight:700;color:#fff1c8}
+.friend img{width:12cqw;height:12cqw;border-radius:12px;object-fit:contain}
+.friend em{margin-left:auto;color:#f7c85b;font-style:normal;font-size:5cqw}
+.pface{display:block;background-image:url(firals.webp);background-size:300% 100%;aspect-ratio:2/3;width:14cqw;flex-shrink:0;box-shadow:inset 0 0 0 2px #e7bc73;border-radius:9px}
+.pface.large{width:min(54cqw,23cqh);border-radius:16px}
+.portraitline:disabled{opacity:1;color:#dcc9a4}
+.portraitline:disabled .pface{background-image:none;background-color:#422820;display:grid;place-items:center;font:7cqw g}
+progress{width:95%;height:1.3cqh;accent-color:#ffd476}
+#award{position:absolute;top:10%;left:4%;width:92%;z-index:6;padding:3cqw;background:#6a260d;border:2px solid gold;border-radius:15px;box-shadow:0 6px 15px #0006;font-weight:800;pointer-events:none}
+#app.calm #particles,#app.eco #particles{display:none}
+#app.calm .hero,#app.calm .card{animation:none}
+.eco .hero{filter:none}.eco button{box-shadow:none}
+</style>
+<script>
+    const entries=[['დღენი','partner-diary.svg','https://play.google.com/store/apps/details?id=ge.weeklyplus.app'],['GEORGIA','partner-georgia.png','https://play.google.com/store/apps/details?id=com.piraligame.georgia'],['Georgian Gamers Guild','ggg-community.webp','https://www.facebook.com/share/1CSoCh1do5/'],['Georgian Digital Guild','gdg-community.svg','https://www.facebook.com/share/g/19th8bpLWm/'],['PIRALI','pirali-play-icon-512.png','https://www.facebook.com/share/1DNG9eBmJs/']];
+const people=[
+['სიმონა დოლიძე','ამაღლება • გურია','სიმონა 1885 წელს სოფელ ამაღლებაში დაიბადა. ახალგაზრდობაში ბათუმში გადავიდა და ნავსადგურში მუშაობდა. მოგვიანებით იგი გურიის ერთ-ერთი ცნობილი ფირალი გახდა.','https://geonecropol.ge/simona-dolize/'],
+['დათიკო შევარდნაძე','ასკანა • გურია','დათიკო 1875 წელს ასკანაში დაიბადა. იგი გურული ფირალი და რევოლუციონერი იყო. 1909 წელს ვანისქედში დაიღუპა.','https://mematiane.ge/product-details.php?id=5134'],
+['მელქისედეკ გუნთაიშვილი','გურიის ზეპირი ისტორიები','„გურიის მოამბეში“ ჩაწერილი გადმოცემის თანახმად, მელქისედეკის ფირალობის ამბები ორ ეპოქას მოიცავს. ის ჯერ მეფის ხელისუფლებას ებრძოდა, შემდეგ კი საბჭოთა ხელისუფლებას.','https://guriismoambe.com/archives/93394']]
+function unlocked(){return Math.min(people.length,Math.floor(state.rounds/10))}
+function reward(){
+let id=n+'-'+phase
+if(state.paid===id)return
+state.paid=id;state.rounds++;save()
+if(state.vibrate)navigator.vibrate?.(35)
+if(state.rounds%10||state.rounds>people.length*10)return
+let note=document.createElement('aside');note.id='award';note.setAttribute('role','status');note.textContent='★ გალერეაში გაიხსნა • '+people[unlocked()-1][0]
+app.append(note);setTimeout(()=>note.remove(),3300)
+}
+function home(){
+view('<div class="fresh"><div class="splash"></div><div class="foot">'+btn(state.best===6&&phase===4?'აირჩიე თავი　›':n||phase?'გაგრძელება　›':'თამაშის დაწყება　›',state.best===6&&phase===4?'route()':'play()','gold')+'<small>სატესტო ვერსია　•　11 თამაში　•　18 ტური</small><div class="dock">'+btn('გზის რუკა','route()')+btn('გალერეა　'+unlocked()+'/3','gallery()')+btn('პარამეტრები','settings()')+btn('პარტნიორები','partnersPage()')+'</div></div></div>')
+$('nav').className='brand';$('nav').querySelector('b').textContent='ფირალი'
+}
+function partnersPage(){
+view(card('<h2>ჩვენი პარტნიორები</h2>'+entries.map(([name,img,url])=>'<a class="friend" target="_blank" rel="noopener noreferrer" href="'+url+'"><img src="../2.0/assets/icons/'+img+'" alt="">'+name+'<em>↗</em></a>').join('')),'ფირალი')
+}
+function applyPrefs(){app.classList.toggle('calm',!!state.calm);app.classList.toggle('eco',!!state.eco)}
+function toggle(k){state[k]=!state[k];applyPrefs();save();if(k==='sound')fx();if(k==='vibrate'&&state[k])navigator.vibrate?.(50);settings()}
+function settings(){
+view(card('<h2>პარამეტრები</h2>'+[['sound','ხმოვანი ეფექტები'],['vibrate','ვიბრაცია'],['eco','გრაფიკა'],['calm','მოძრაობის შემცირება']].map(([k,s])=>btn('<span>'+s+'</span><small>'+(k==='eco'?state.eco?'მსუბუქი':'სრული':state[k]?'ჩართული':'გამორთული')+'</small>',"toggle('"+k+"')",'line')).join('')+btn('ფაქტების რვეული','book()','line')+btn('ჩვენი პარტნიორები','partnersPage()','line')+'<p class="note">პროგრესი ამ ბრაუზერში ინახება.</p>'),'ფირალი')
+$('nav').lastChild.onclick=()=>toggle('sound')
+}
+function face(i,large=false){return '<span class="pface '+(large?'large':'')+'" style="background-position:'+i*50+'% center"></span>'}
+function gallery(){
+let u=unlocked()
+view(card('<h2>ფირალების გალერეა</h2><small>'+state.rounds+' გავლილი ტური • '+u+' / 3 ბარათი</small><progress max="10" value="'+(u===3?10:state.rounds%10)+'"></progress><p>'+(u===3?'სამივე პორტრეტი გახსნილია!':'შემდეგ ბარათამდე დარჩა '+(10-state.rounds%10)+' ტური')+'</p>'+people.map(([name,loc],i)=>'<button class="portraitline" '+(i<u?'onclick="portrait('+i+')"':'disabled')+'>'+(i<u?face(i):'<span class="pface">?</span>')+'<span>'+(i<u?name:'დახურული ბარათი')+'<br><small>'+(i<u?loc+'　›':(i+1)*10+' ტური')+'</small></span></button>').join('')+'<p class="note">ყოველი 10 მოგებული ტური ერთ პორტრეტს ხსნის. განმეორებით გავლაც ითვლება.</p>'),'კოლექცია')
+}
+function portrait(i){
+if(i>=unlocked())return
+let [name,loc,story,url]=people[i]
+view(card(face(i,true)+'<small>მხატვრული ილუსტრაცია</small><h3>'+name+'</h3><small>'+loc+'</small><p>'+story+'</p><a target="_blank" rel="noopener noreferrer" href="'+url+'">წყარო　↗</a>'),'გალერეა','gallery()')
+}
+if(!Number.isInteger(state.rounds)){state.rounds=state.best*3+(n===state.best?Math.min(2,Math.max(0,phase-1)):0);state.paid='';save()}
+applyPrefs();home()
+</script>
+</html>
