@@ -1,0 +1,270 @@
+<!doctype html><html lang=ka><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ფირალი 101 პაზლი</title>
+<style>
+@font-face{font-family:g;src:url(title.woff)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}body{margin:0;background:#091510;color:#fff2d2;font-family:system-ui,sans-serif;text-align:center}main{isolation:isolate;position:relative;overflow:hidden;width:min(100vw,61dvh);height:100dvh;margin:auto;container-type:size;background:#254332;box-shadow:0 0 90px black}
+#bg,#screen,.shade,#particles{position:absolute;inset:0}#bg{background:center/cover;transition:background-image .5s}#particles{pointer-events:none;overflow:hidden}.shade{background:linear-gradient(#101a1d99,transparent 35%,transparent 51%,#071913e8 95%)}#particles i{position:absolute;background:#ffe692;width:4px;height:4px;border-radius:50%;box-shadow:0 0 8px 2px #ffe779;animation:float 7s infinite ease-in-out}@keyframes float{0%,100%{opacity:0;transform:translateY(30px)}50%{opacity:.95;transform:translate(16px,-55px)}}
+button{font:700 4cqw system-ui;color:inherit;cursor:pointer;border:1px solid #f6cb7a99;border-radius:14px;background:linear-gradient(#294439,#0c241f);box-shadow:0 3px 0 #05140eaa,inset 0 1px 1px #ffffff36;padding:2.5cqw 4cqw;touch-action:manipulation;min-height:9cqw}button:active{scale:.96}button:disabled{opacity:.46;cursor:default}.gold,.key{color:#47200c;background:linear-gradient(#ffedab,#f7bd5e 52%,#db8a36);border:1px solid #ffe09b;box-shadow:0 4px #823b16,0 8px 17px #130d0777,inset 0 0 0 3px #ffe5a24d}.gold{font:5cqw g;width:88%;padding:3cqw;min-height:13cqw}
+nav{position:absolute;top:max(2.4cqh,env(safe-area-inset-top));width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;z-index:3}nav button{border-radius:50%;width:11cqw;height:11cqw;padding:0;display:grid;place-items:center}svg{width:6cqw;height:6cqw;vertical-align:middle}nav b,.tag{border:1px solid #ebcd8580;border-radius:30px;background:#10251fe8;padding:1.6cqw 4cqw;font-size:3.4cqw;color:#ffdf93}
+h1,h2,h3,p{margin:0}h2,h3{font:6cqw g}h3{font-size:4.6cqw;line-height:1.45}p{line-height:1.55;font-size:3.85cqw}small{font-weight:700;font-size:3.25cqw;color:#ffda91}h1{font:16cqw/1.02 g;color:#fff0bd;text-shadow:0 1px #693514,0 4px #743d15,0 6px #361607,0 9px 15px #1e110a}h1 span{font-size:13cqw;color:#ffce64}.title{position:absolute;top:13%;width:100%;filter:drop-shadow(0 2px 6px #281300aa)}.orn{display:flex;gap:2cqw;align-items:center;justify-content:center;color:#ffe3a1;font:4cqw g;margin:2cqh 0;text-shadow:0 2px 3px black}.orn:before,.orn:after{content:'';height:1px;width:14%;background:#efcf86}
+.hero,.rock{position:absolute;pointer-events:none}.hero{filter:drop-shadow(2px 5px 3px #140e086b);transform-origin:bottom;animation:breathe 3s infinite alternate}.rock{height:40%;width:68%}@keyframes breathe{to{transform:scaleY(1.018)}}.foot{position:absolute;bottom:max(4cqh,env(safe-area-inset-bottom));width:100%;display:grid;justify-items:center;gap:2cqh}.row{display:flex;align-items:center;justify-content:center;gap:2cqw}.row button{font-size:3.6cqw}
+.card{position:absolute;left:5%;width:90%;top:52%;transform:translateY(-50%);padding:5cqw 4cqw;border-radius:24px;background:linear-gradient(140deg,#203d32fa,#0a221efc 75%);border:1.5px solid #f3cd82;box-shadow:0 14px 45px #0008,inset 0 0 0 4px #0a241d,inset 0 0 0 5px #c99c5559;display:grid;justify-items:center;gap:2.1cqh;animation:appear .34s ease;max-height:83cqh;overflow:auto}@keyframes appear{from{opacity:0;top:54%}}.paper{background:linear-gradient(110deg,#ffeab8,#fff3d4,#ebc790);color:#412711;border-radius:12px;padding:4cqw;width:100%;box-shadow:inset 0 0 12px #964e2233}.paper p{margin-top:1cqh}.seal{background:radial-gradient(#ac3924,#791f16);color:#ffcf81;border:3px double #f5ba67;border-radius:50%;width:16cqw;height:16cqw;display:grid;place-items:center;font:9cqw g;box-shadow:0 3px 0 #48120b}
+.slots,.keys{display:flex;width:100%;justify-content:center;gap:1cqw}.slots button{padding:0;width:12%;font-size:5cqw;min-height:11cqw;border-radius:8px}.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:1.7cqw}.key{font:6cqw g;padding:0;height:11cqw;border-radius:10px}.key:disabled{opacity:.18}.slots .fixed{opacity:1;color:#ffd275}.board{width:min(77cqw,46cqh);aspect-ratio:1;display:grid;gap:3px;background:#112116;padding:4px;border-radius:13px;box-shadow:0 0 0 1px #d6a957}.board button{padding:0;min-height:0;position:relative;background:linear-gradient(140deg,#719445,#36542b);border:0;border-radius:6px;font-size:6cqw;box-shadow:inset 0 -3px #1c301972}.board svg{width:100%;height:100%;display:block}.board img{position:absolute;height:105%;bottom:2%;left:20%;filter:drop-shadow(1px 2px 1px #111)}.board .danger{background:repeating-linear-gradient(45deg,#a44d34 0 5px,#94402d 5px 10px)}.board .near{outline:2px solid #ffe397;outline-offset:-3px}.board .guard{background:#642f24}.board .glow{box-shadow:inset 0 0 0 3px gold}.line{display:flex;align-items:center;justify-content:space-between;width:100%;padding:2.3cqw 4cqw}
+#pole{position:absolute;bottom:35%;left:25%;height:5%;width:2.6%;margin-left:-1.3%;border:1px solid #542b0f;border-radius:4px;background:linear-gradient(90deg,#693211,#ffcd75,#ab5a1e,#592606);transform-origin:50% 100%;box-shadow:1px 2px 3px #0006}#pole:after{content:'';position:absolute;bottom:0;left:-35%;width:170%;height:12px;background:repeating-linear-gradient(15deg,#64300c 0 1px,#ebb76b 2px 4px);border-radius:3px}.walk{animation:step .22s infinite alternate}@keyframes step{to{transform:translateY(-5px) rotate(4deg)}}.hold{touch-action:none}.goal{position:absolute;top:64.6%;height:1%;border-radius:8px;background:#ffce54;box-shadow:0 0 10px gold;border:1px solid #fff1a6}.bridgeTitle{position:absolute;top:12%;width:100%;text-shadow:0 2px 5px #000;background:linear-gradient(90deg,transparent,#0b201d9c,transparent);padding:2cqw}.bridgeTitle p{font-weight:bold}.story{position:absolute;bottom:4%;top:auto;transform:none;animation:none}.story p{font-size:4.1cqw}.story h2{color:#ffdb90}.note{font-size:3.25cqw;color:#ead7b2}a{color:#ffdc8e;font-size:3.4cqw}.pulse{animation:pulse 1s infinite alternate}@keyframes pulse{to{filter:brightness(1.25)}}@media(min-aspect-ratio:1/1){body{background:radial-gradient(ellipse at top,#264437,#0a1512 75%)}}
+</style>
+<main id="app"><div id="bg"></div><div class="shade"></div><div id="particles"></div><div id="screen"></div><nav id="nav"></nav></main>
+<script>
+const $=id=>document.getElementById(id),screenEl=$('screen'),app=$('app')
+const stages=[
+['ჩოხატაური','რომელი კუთხის ფირალი იყო სიმონა დოლიძე?','გურია','სიმონა დოლიძე გურული ფირალი იყო. მისი მშობლიური სოფელი ჩოხატაურის მხარეშია.','ნიკომ სიმონას წერილი დაუტოვა. „ამაღლებაში გელოდები. თუ დამაგვიანდა, წისქვილთან წითელ ძაფს მოძებნე.“'],
+['ამაღლება','რა გვარის იყო გურული ფირალი სიმონა?','დოლიძე','სიმონა დოლიძე 1885 წელს სოფელ ამაღლებაში დაიბადა.','წისქვილთან წითელ ძაფზე გასაღები კიდია. დაიმახსოვრე ნიშნები, შემოუარე გუშაგებს და გახსენი სკივრი.'],
+['ერკეთი','რომელ სოფელში დაიბადა სიმონა დოლიძე?','ამაღლება','ამაღლება სიმონას დაბადების ადგილია. ყმაწვილობაში იგი ბათუმში გაემგზავრა.','გასაღები მეწისქვილის სკივრს მოერგო. შიგ რუკა და დახეული სურათია. ვიღაცამ ნაბეღლავისკენ მიმავალი გზა ნაწილებად დაჭრა.'],
+['ნაბეღლავი','რომელ საპორტო ქალაქში გაემგზავრა ახალგაზრდა სიმონა?','ბათუმი','სიმონას მამა ბათუმის ნავსადგურში მუშაობდა. მოგვიანებით მისი ადგილი სიმონამ დაიკავა.','წყაროსთან ნიკომ წყვილი ნიშნები დატოვა. გზაზე გუშაგებია. მათ იქით ორი ხურჯინი დაგხვდება. თანაბრად დატვირთე ცხენი.'],
+['ზოტი','რომელი გურული კურორტის სახელს ატარებს ცნობილი მინერალური წყალი?','ნაბეღლავი','ნაბეღლავში მინერალური წყლის დაგემოვნება პირდაპირ წყაროსთან შეიძლება.','ნისლში ოდის ფანჯრები ჩანს. აღადგინე ბილიკი და სინათლით ანიშნე ნიკოს, რომ ხიდზე გადადიხარ.'],
+['ბახმარო','რომელი გურული მთის კურორტის სახელი იწყება „ბახ“-ით?','ბახმარო','ბახმარო და გომისმთა გურიის მთის კურორტებია.','ნიკო დაჭრილ მეკავშირეს ეხმარება. აღადგინე თავშესაფრის სურათი, აუარე გვერდი გუშაგებს და ძაფით შეკარი სახლის ნიშანი.']]
+const icons={home:'M3 11L12 3L21 11M6 10V21H10V14H14V21H18V10',on:'M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19',off:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',back:'M15 4L7 12L15 20'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="#ffdc99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+let state={n:0,step:0,best:0,stars:[],sound:true,locks:[]};try{Object.assign(state,JSON.parse(localStorage.getItem('gza1')))}catch{}
+let n=state.n,phase=state.step,token=0,ctx
+function save(){state.n=n;state.step=phase;try{localStorage.setItem('gza1',JSON.stringify(state))}catch{}}
+let lastFx3=-Infinity;function fx(freq=480,len=.08){const now=performance.now();if(document.hidden||!state.sound||parent.Pirali155Settings?.get().effects===0||now-lastFx3<70)return;lastFx3=now;try{ctx??=new AudioContext;ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.frequency.exponentialRampToValueAtTime(freq*.68,ctx.currentTime+len);g.gain.setValueAtTime(.06*(parent.Pirali155Settings?.get().effects??1),ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+len);o.connect(g).connect(ctx.destination);o.onended=()=>{o.disconnect();g.disconnect()};o.start();o.stop(ctx.currentTime+len)}catch{}}
+for(let i=0;i<24;i++)$('particles').insertAdjacentHTML('beforeend','<i style="left:'+Math.random()*100+'%;top:'+Math.random()*98+'%;animation-delay:-'+Math.random()*7+'s"></i>')
+function after(ms,f){let k=token;setTimeout(()=>{if(k===token)f()},ms)}
+function btn(s,f,c=''){return '<button class="'+c+'" onclick="'+f+'">'+s+'</button>'}
+function view(html,top='',back='home()'){token++;$('nav').className='';$('bg').style.backgroundImage='url('+(['valley','night','valley','night','dawn','dawn'][n])+'.webp)';screenEl.innerHTML=html;$('nav').innerHTML=(top?btn(icon('back'),back):btn('☷','route()'))+'<b>'+(top||'გურია　 ◆　'+state.best+' / 6')+'</b>'+btn(icon(state.sound?'on':'off'),'sound(this)');$('nav').firstChild.ariaLabel=top?'უკან':'მარშრუტი';$('nav').lastChild.ariaLabel='ხმა'}
+function sound(el){state.sound=!state.sound;el.innerHTML=icon(state.sound?'on':'off');fx();save()}
+function card(h){return '<section class="card">'+h+'</section>'}
+function hero(style){return '<img draggable=false id="man" class="hero" src="hero.webp" style="'+style+'">'}
+function route(){view(card('<h2>გზის რუკა</h2><small>გურია • ექვსი გაჩერება</small>'+stages.map(([s],i)=>'<button class="line" '+(i>state.best?'disabled':'')+' onclick="choose('+i+')"><span>'+(i+1)+'　'+s+'</span><small>'+(state.stars[i]?'★'.repeat(state.stars[i]):i===state.best?'▶':'◇')+'</small></button>').join('')+'<p class="note">გახსნილ თავზე შეხებით მას ხელახლა გაივლი</p>'),'მოგზაურობა')}
+function choose(i){if(n!==i||phase===4){state.paid='';n=i;phase=0;state.locks=[]}save();play()}
+function book(){view(card('<h2>ფაქტების რვეული</h2>'+(state.best?stages.slice(0,state.best).map(([s,,,fact])=>'<div class="paper"><h3>'+s+'</h3><p>'+fact+'</p></div>').join(''):'<p>გადადი პირველ ხიდზე და გახსენი პირველი ჩანაწერი.</p>')+'<small>წყაროები</small><a target="_blank" rel="noopener" href="https://mematiane.ge/product-details.php?id=5087">მემატიანე • სიმონა დოლიძე</a><a target="_blank" rel="noopener" href="https://geonecropol.ge/simona-dolize/">სიმონას ბიოგრაფია</a><a target="_blank" rel="noopener" href="https://georgia.travel/regions/guria">Georgia Travel • გურია</a>'),'ისტორია')}
+function next(p){state.paid='';phase=p;save();fx();play()}
+function play(){if(phase===0)view('<div class="intro"></div>'+'<section class="card story"><small>თავი '+(n+1)+'　◆　გამოგონილი ამბავი</small><h2>'+stages[n][0]+'</h2><p>'+stages[n][4]+'</p><small>'+[1,2,3].map(label).join('　›　')+'</small>'+btn(label(1)+'　›','next(1)','gold')+'</section>','წითელი ძაფი');else if(phase===4)finish();else plan[n][phase-1]()}
+</script>
+<style>
+.print{width:100%;height:17cqh;object-fit:cover;object-position:center 21%;border-radius:12px;border:1px solid #d09e52}.unit{position:absolute;inset:1%;background:url(party.webp) left top/200% 200%;filter:drop-shadow(1px 2px 2px #0008)}.guard .unit{background-position:right top}.cover{position:absolute;inset:0;background:linear-gradient(#0d151b70,transparent 35%,transparent 62%,#0a1918 95%),url(pirali.jpg) 28% bottom/auto 69% no-repeat;mask-image:linear-gradient(transparent 0%,transparent 31%,black 42%)}.intro{position:absolute;inset:0;background:linear-gradient(transparent 39%,#061a1680 60%,#061a16 92%),url(pirali.jpg) 30% top/auto 63% no-repeat}.title{top:12%}.title h1{font-size:14cqw}.title h1 span{font-size:12cqw}.quote{font-size:3.4cqw;line-height:1.55;color:#fce1b0}.board button{overflow:hidden}
+</style>
+<script>
+function quiz(){
+let [,q,word]=stages[n],letters=[...word,...'ხწთმვზკბფოცდ'.slice(0,12-word.length)],slots=Array(word.length).fill(-1),done=false
+for(let i=11;i;i--){let j=Math.floor(Math.random()*(i+1));[letters[i],letters[j]]=[letters[j],letters[i]]}
+for(let i of state.locks)slots[i]=letters.findIndex((l,j)=>l===word[i]&&!slots.includes(j))
+view(card('<small>Ⅰ　◆　გამოცანა</small><img class="print" src="pirali.jpg"><h3>'+q+'</h3><div class="slots" id="slots"></div><div id="msg" class="note"></div><div class="keys" id="keys"></div><div id="help"></div>'),stages[n][0])
+function paint(){
+let full=!slots.includes(-1);done=full&&slots.map(i=>letters[i]).join('')===word
+$('slots').innerHTML=slots.map((j,i)=>'<button '+(done||state.locks.includes(i)?'disabled class="fixed"':'')+'>'+(j<0?'·':letters[j])+'</button>').join('')
+Array.from($('slots').children).forEach((b,i)=>b.onclick=()=>{slots[i]=-1;paint()})
+$('msg').textContent=done?'✓ სწორია!':full?'შეცვალე ასო ან გაასუფთავე პასუხი':'ასოს წასაშლელად შეეხე მას'
+$('keys').innerHTML=letters.map((l,i)=>'<button class="key" '+(full||slots.includes(i)?'disabled':'')+'>'+l+'</button>').join('')
+Array.from($('keys').children).forEach((b,i)=>b.onclick=()=>{slots[slots.indexOf(-1)]=i;fx();paint()})
+$('help').style.width='100%';$('help').innerHTML=done?btn(label(2)+'　›','next(2)','gold'):'<div class="row"><button id="hint">▶ ასოს გახსნა</button><button id="clear">გასუფთავება</button></div><p class="note" style="margin-top:1.4cqh">Android-ზე ერთი ვიდეო = ერთი მინიშნება</p>'
+if(done){reward();fx(900);return}
+$('clear').onclick=()=>{slots=slots.map((v,i)=>state.locks.includes(i)?v:-1);paint()}
+$('hint').onclick=async()=>{const ads=parent.PiraliAds31;const b=$('hint');if(ads?.native){if(b.disabled)return;b.disabled=true;try{const r=await ads.reward();if(!r.earned){b.disabled=false;return;}}catch{b.disabled=false;return;}}if(!$('hint')||$('hint')!==b)return;let i=slots.findIndex((v,i)=>letters[v]!==word[i]),j=letters.findIndex((l,k)=>l===word[i]&&(!slots.includes(k)||word[slots.indexOf(k)]!==l));if(slots.includes(j))slots[slots.indexOf(j)]=-1;slots[i]=j;state.locks.push(i);save();fx(780);paint()}
+}paint()}
+function mission(title,desc,size){
+view(card('<small>'+['','Ⅰ','Ⅱ','Ⅲ'][phase]+'　◆　'+stages[n][0]+'</small><h2>'+title+'</h2><p>'+desc+'</p><div class="board" id="board" style="grid-template-columns:repeat('+size+',1fr);grid-template-rows:repeat('+size+',1fr)"></div><div id="action" style="width:100%"></div>'),stages[n][0])
+}
+function won(){clearGame()}
+function road(){
+let N=4,path=[[12,13,9,10,6,7,3],[12,8,9,13,14,10,6,5,1,2,3],[12,13,14,10,9,8,4,0,1,5,6,2,3]][n/2],tiles=Array(16).fill(0),goal=tiles.slice(),dirs=[-4,1,4,-1],rot=m=>(m*2%16)+(m>>3)
+path.forEach((v,i)=>{if(i)goal[v]|=1<<dirs.indexOf(path[i-1]-v);if(i<path.length-1)goal[v]|=1<<dirs.indexOf(path[i+1]-v);tiles[v]=goal[v];if(i&&i<path.length-1&&(n||i%2))for(let j=0;j<1+(i+n)%3;j++)tiles[v]=rot(tiles[v])})
+mission('დაკარგული ბილიკი','შეეხე ფილებს და მოაბრუნე. შეაერთე დროშა სახლთან.',4)
+function draw(h=-1){
+let reach=new Set([12]);for(let a of reach)dirs.forEach((d,k)=>{if((k===1&&a%4===3)||(k===3&&a%4===0))return;if(tiles[a]&1<<k&&tiles[a+d]&1<<((k+2)%4))reach.add(a+d)})
+let ok=reach.has(3)
+$('board').innerHTML=tiles.map((m,i)=>'<button aria-label="ფილა '+i+'" class="'+(i===h?'glow':'')+'">'+(!m?'🌲':'<svg viewBox="0 0 60 60"><path stroke="'+(reach.has(i)?'#ffd36b':'#e3c299')+'" stroke-width="15" stroke-linecap="round" d="'+['V0','H60','V60','H0'].map((v,k)=>m&1<<k?'M30 30'+v:'').join('')+'"/></svg>')+([3,12].includes(i)?'<span style="position:absolute;inset:17% 0;font-size:8cqw">'+(i===3?'🏡':'🚩')+'</span>':'')+'</button>').join('')
+if(ok)return won()
+Array.from($('board').children).forEach((b,i)=>{if(tiles[i]&&i!==12&&i!==3)b.onclick=()=>{tiles[i]=rot(tiles[i]);fx(360);draw()}})
+$('action').innerHTML='<button id="turn">ერთი ნაბიჯის ჩვენება</button>'
+$('turn').onclick=()=>{let i=path.find(v=>tiles[v]!==goal[v]);if(i!=null){tiles[i]=goal[i];draw(i)}}
+}draw()}
+function stealth(){
+let [g,d,r]=[[[6,18],[7,8,9,13],[11,16,22]],[[12,3],[10,11,8,13],[16,2,5]],[[6,13,21],[8,14,16,17],[18,23,0]]][(n-1)/2],pos=20,blocked=[...g,...d,...r]
+let adjacent=a=>[a-5,a+5,a%5?a-1:-1,a%5<4?a+1:-1].filter(i=>i>=0&&i<25&&!blocked.includes(i))
+mission('ჩუმი ნაბიჯები','მიიყვანე სიმონა სახლამდე. იარე ნათელ უჯრებზე და მოერიდე წითელ ზოლებს.',5)
+function draw(h=-1){
+$('board').innerHTML=Array.from({length:25},(_,i)=>'<button aria-label="ნაბიჯი '+i+'" class="'+(g.includes(i)?'guard':d.includes(i)?'danger':adjacent(pos).includes(i)?'near':'')+(h===i?' glow':'')+'">'+(pos===i||g.includes(i)?'<span class="unit"></span>':i===4?'🏡':r.includes(i)?'🌲':h===i?'★':adjacent(pos).includes(i)?'•':'')+'</button>').join('')
+if(pos===4)return won()
+for(let i of adjacent(pos))$('board').children[i].onclick=()=>{pos=i;fx(220);draw()}
+$('action').innerHTML='<button id="step">მაჩვენე შემდეგი ნაბიჯი</button>'
+$('step').onclick=()=>{let queue=[4],from={4:-1};for(let a of queue)for(let i of adjacent(a))if(!(i in from)){from[i]=a;queue.push(i)}draw(from[pos])}
+}draw()}
+function bridge(){
+let gap=[.29,.4,.34,.44,.32,.46][n],width=.24-.018*n,target=.25+gap,started=0,k=token,busy=false,miss=0
+view('<div class="bridgeTitle"><small>Ⅲ　◆　'+stages[n][0]+'</small><h2>გადე ხიდი</h2><p id="tip">მორის ბოლო ოქროს ზოლზე დასვი</p></div><img class="rock" src="rock.webp" style="right:74%;top:64%"><img class="rock" src="rock.webp" style="left:'+target*100+'%;top:64%;transform:scaleX(-1)"><div class="goal" style="left:'+target*100+'%;width:'+width*100+'%"></div><div id="pole"></div>'+hero('height:16%;bottom:34%;left:0%')+'<div class="foot" style="background:linear-gradient(transparent,#071710c9);padding:2cqh 0"><small id="explain" class="tag">გეჭიროს გასაზრდელად • აუშვი დასაგდებად</small><button class="gold hold" id="hold">გეჭიროს</button></div>',stages[n][0]);k=token
+let pole=$('pole'),b=$('hold'),man=$('man'),length=0
+function tick(){if(k!==token||!started)return;length=Math.min(.85,.085+(performance.now()-started)*.000285/(1+Math.min(2,miss)*.3));pole.style.height=length*app.clientWidth+'px';if(length>=.85)drop();else requestAnimationFrame(tick)}
+b.oncontextmenu=e=>e.preventDefault()
+b.onpointerdown=e=>{if(busy||started)return;b.setPointerCapture(e.pointerId);started=performance.now();b.textContent='აუშვი';tick()}
+b.onpointerup=b.onpointercancel=b.onlostpointercapture=drop
+function drop(){if(!started||busy)return;started=0;busy=true;fx(160,.27);pole.style.transition='transform .48s ease-in';pole.style.transform='rotate(90deg)'
+after(510,()=>{if(length<gap||length>gap+width){miss++;$('tip').textContent=length<gap?'მოკლეა • ცოტა დიდხანს გეჭიროს':'გრძელია • ცოტა ადრე აუშვი';b.textContent='თავიდან';pole.style.transform='rotate(152deg)';after(540,()=>{pole.style.transition='none';pole.style.height='5%';pole.style.transform='none';busy=false;b.textContent='გეჭიროს';if(miss>=2)$('explain').textContent='მორი ახლა უფრო ნელა იზრდება'});return}
+reward();fx(880);b.textContent='გზა ხსნილია!';man.className='hero walk';man.style.transition='left 1.4s linear';man.style.left=target*100+'%';state.stars[n]=Math.max(state.stars[n]||0,miss===0?3:miss<3?2:1);state.best=Math.max(n+1,state.best);phase=4;save();after(1510,finish)})}}
+function finish(){view(card('<div class="seal">ფ</div><small>გავლილია　◆　'+(n+1)+' / 6</small><h2>'+stages[n][0]+'</h2><h2 style="color:#ffc457">'+'★'.repeat(state.stars[n]||1)+'</h2><div class="paper"><h3>ისტორიის რვეული</h3><p>'+stages[n][3]+'</p></div>'+(n===5?'<p>სამივე სამშვიდობოს გავიდა. ნიკომ წითელი ძაფი სიმონას მაჯაზე შეაბა. პირველი ამბავი დასრულდა.</p>':'')+btn(n===5?'გზის რუკა':stages[n+1][0]+'　›',n===5?'route()':'choose('+(n+1)+')','gold')+btn('თავიდან გავლა','choose('+n+')')), 'ფირალის გზა')}
+</script><style>
+.board .tile{background:linear-gradient(135deg,#976339,#492919);border:2px solid #c38d53;color:#ffdc99;font:7cqw g;transition:background .18s}
+.board .open{background:radial-gradient(#ffedbb,#c79046);color:#43291a}
+.board .tile svg{width:69%;height:69%;margin:auto;filter:drop-shadow(0 1px #4425)}
+.board .found{background:#35725b;color:#fff1b7;border-color:#7ab887}
+.board .bright{background:#ffd985;color:#682419;box-shadow:inset 0 0 16px #ff9900,0 0 18px #ffcd65;z-index:1}
+.board .shard{background-size:300% 300%;border-radius:3px}
+.board .chosen{outline:3px solid gold;outline-offset:-4px;filter:brightness(1.25)}
+.board .window{border-radius:50% 50% 6% 6%;background:linear-gradient(#1b2538,#233954);border:3px solid #9c6735}
+.board .window:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,#694024 46% 54%,transparent 54%),linear-gradient(transparent 48%,#694024 48% 55%,transparent 55%)}
+.board .lit{background:radial-gradient(#fff9b2,#ff9d20);box-shadow:0 0 13px #ffd863}
+#board.thread{display:block;position:relative;background:radial-gradient(#5b362d,#211510);border:3px double #daa562}
+#board.thread svg{position:absolute;inset:0}
+#board.thread button{position:absolute;transform:translate(-50%,-50%);width:17%;height:17%;border-radius:100%;border:3px double #ffe0a1;background:radial-gradient(#ecb964,#99552f);color:#30170f}
+#board.thread button.active{background:#ab1d13;color:white;box-shadow:0 0 18px #ff7966}
+</style>
+<script>
+const plan=[[quiz,pairs,bridge],[echo,stealth,lock],[quiz,road,picture],[pairs,stealth,balance],[road,lights,bridge],[picture,stealth,thread]]
+const names={quiz:'გამოცანა',road:'ბილიკი',bridge:'ხიდი',pairs:'წყვილები',stealth:'გუშაგები',lock:'სკივრი',picture:'ფოტოპაზლი',echo:'ექო',balance:'სასწორი',lights:'ფანჯრები',thread:'წითელი ძაფი'}
+function label(p){return names[plan[n][p-1].name]}
+function advance(){if(phase<3)next(phase+1);else complete(3)}
+function complete(stars){state.stars[n]=Math.max(state.stars[n]||0,stars);state.best=Math.max(n+1,state.best);phase=4;save();finish()}
+function clearGame(){reward();fx(850);$('action').innerHTML=btn((phase===3?'თავის დასრულება':label(phase+1))+'　›','advance()','gold')}
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+const glyphs=['M20 42Q8 14 49 10Q51 47 20 42M11 52L39 22','M8 39L24 12L41 39ZM30 22L40 9L55 39H41M9 48H54','M12 12H48V36Q44 46 30 53Q16 46 12 36ZM30 19V40M21 28H39','M8 15H52V45H8ZM9 16L30 33L51 16','M8 26A13 13 0 1 0 34 26A13 13 0 1 0 8 26M34 26H53V36M44 26V33','M30 8L37 23L54 25L42 37L45 53L30 44L15 53L18 37L6 25L23 23Z']
+function mark(i){return '<svg viewBox="0 0 60 60"><path stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" d="'+glyphs[i]+'"/></svg>'}
+function make(count,fn){let b=$('board');b.innerHTML='';return Array.from({length:count},(_,i)=>{let el=document.createElement('button');el.className='tile';el.onclick=()=>fn(i);b.append(el);return el})}
+function pairs(){
+let count=n===0?4:6,a=shuffle(Array.from({length:count*2},(_,i)=>i%count)),prev=-1,pause=false,found=0
+mission(n===0?'წერილის ნიშნები':'წყაროს ნიშნები','გადმოაბრუნე ორი ფირფიტა და იპოვე ყველა ერთნაირი წყვილი.',4)
+let b=$('board');b.style.gridTemplateRows='repeat('+count/2+',1fr)';b.style.aspectRatio=8/count
+function flip(i,show){let el=els[i];el.innerHTML=show?mark(a[i]):'✥';el.classList.toggle('open',show);el.ariaLabel=show?'ნიშანი '+a[i]:'დახურული ფირფიტა'}
+let els=make(a.length,i=>{
+if(pause||i===prev||els[i].classList.contains('found'))return
+flip(i,true);fx()
+if(prev<0){prev=i;return}
+let j=prev;prev=-1
+if(a[i]===a[j]){for(let k of [i,j])els[k].classList.add('found');fx(830);if(++found===count)clearGame();else $('action').textContent=found+' / '+count}
+else{pause=true;after(740,()=>{flip(i,false);flip(j,false);pause=false})}})
+els.forEach((_,i)=>flip(i,false));$('action').textContent='0 / '+count
+}
+function lock(){
+mission('მეწისქვილის სკივრი','შეეხე ბორბლებს და ქვედა რიგში გაიმეორე ზედა რიგის ნიშნები.',3)
+let goal=[4,1,3],v=[2,0,4],b=$('board')
+b.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);aspect-ratio:1.65;background:linear-gradient(#7e4521,#331c13);padding:3cqw'
+let els=make(6,i=>{if(i<3)return;v[i-3]=(v[i-3]+1)%5;fx(310);paint()})
+function paint(){els.forEach((e,i)=>{e.innerHTML=mark(i<3?goal[i]:v[i-3]);e.className=i<3?'tile open':'tile'+(goal[i-3]===v[i-3]?' found':'');e.disabled=i<3;e.style.opacity=1;if(i>=3)e.style.borderRadius='50%'})
+if(v.every((x,i)=>x===goal[i])){els.forEach(e=>e.onclick=null);clearGame()}}
+paint()}
+function picture(){
+let img=n===2?'valley.webp':'dawn.webp',a=n===2?[1,0,2,3,7,5,6,4,8]:[6,1,4,7,2,8,0,3,5],sel=-1
+mission('დახეული სურათი','შეეხე ორ ნაწილს, რომ ადგილები გაუცვალო. აღადგინე მთის ხედი.',3)
+let els=make(9,i=>{if(sel<0)sel=i;else{[a[sel],a[i]]=[a[i],a[sel]];sel=-1}fx();paint()})
+function paint(){els.forEach((e,i)=>{e.style.backgroundImage='url('+img+')';e.style.backgroundPosition=(a[i]%3)*50+'% '+Math.floor(a[i]/3)*50+'%';e.className='shard'+(i===sel?' chosen':'')})
+if(a.every((x,i)=>x===i)){els.forEach(e=>e.onclick=null);clearGame()}}
+paint();$('action').innerHTML='<button id="peek">სრული ხედის ჩვენება</button>'
+$('peek').onclick=()=>{let old=a;a=[0,1,2,3,4,5,6,7,8];$('board').style.pointerEvents='none';$('peek').disabled=true;els.forEach((e,i)=>e.style.backgroundPosition=(i%3)*50+'% '+Math.floor(i/3)*50+'%');a=old;after(1700,()=>{$('board').style.pointerEvents='';$('peek').disabled=false;paint()})}
+}
+function echo(){
+mission('წისქვილის ექო','ნიკო ნიშნებით გიხმობს. დაიმახსოვრე ნათების რიგი და იმავე თანმიმდევრობით შეეხე ნიშნებს.',2)
+let order=shuffle([0,1,2,3]),pos=0,ready=false
+function blink(i){els[i].classList.add('bright');fx(320+i*135,.18);after(400,()=>els[i].classList.remove('bright'))}
+let els=make(4,i=>{if(!ready)return;blink(i);if(i!==order[pos]){ready=false;$('action').textContent='კიდევ ერთხელ დააკვირდი';after(900,show);return}
+if(++pos===4){ready=false;clearGame()}else $('count').textContent=pos+' / 4'})
+els.forEach((e,i)=>e.innerHTML=mark(i))
+function show(){ready=false;pos=0;$('action').textContent='დააკვირდი…';order.forEach((v,i)=>after(660*i+350,()=>blink(v)));after(3000,()=>{ready=true;$('action').innerHTML='<span id="count">0 / 4</span>　<button id="again">გამეორება</button>';$('again').onclick=show})}
+$('action').innerHTML='<button id="listen">ნიშნების ჩვენება</button>';$('listen').onclick=show
+}
+function balance(){
+mission('ორი ხურჯინი','ორივე მხარეს თანაბარი წონა უნდა იყოს. შეარჩიე ტომრები, რომ ჯამში 9 კგ მიიღო.',3)
+let a=[2,4,6,3,8],s=new Set(),b=$('board')
+b.style.cssText='display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:2fr 1fr;aspect-ratio:1.4;background:#142821;padding:2cqw'
+let els=make(6,i=>{if(!i)return;s.has(i)?s.delete(i):s.add(i);fx();paint()})
+els[0].style='grid-column:1/-1;background:none;pointer-events:none'
+els[0].innerHTML='<div id="beam" style="transition:.3s;border-bottom:6px solid #c69754;display:flex;justify-content:space-between;padding:1cqw 4cqw;margin:0 3cqw"><span>9</span><span id="kg"></span></div><div style="font-size:6cqw">▲</div>'
+function paint(){let total=0;els.forEach((e,i)=>{if(i){e.textContent=a[i-1];e.classList.toggle('found',s.has(i));if(s.has(i))total+=a[i-1]}})
+$('kg').textContent=total;$('beam').style.transform='rotate('+Math.max(-14,Math.min(14,(total-9)*2))+'deg)'
+if(total===9){els.forEach(e=>e.onclick=null);clearGame()}else $('action').textContent=total<9?'დაამატე წონა':'მოაკელი წონა'}paint()}
+function lights(){
+mission('სიგნალი ნისლში','აანთე ყველა ფანჯარა. შეხება ცვლის არჩეულ ფანჯარას და მის ოთხ პირდაპირ მეზობელს.',3)
+let a=Array(9).fill(true),moves=new Set([0,4,7])
+function flip(i){a.forEach((_,j)=>{if(Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1)a[j]=!a[j]})}
+moves.forEach(flip)
+let els=make(9,i=>{flip(i);moves.has(i)?moves.delete(i):moves.add(i);fx(670);paint()})
+$('board').style.background='linear-gradient(#69391d,#382313)'
+function paint(){els.forEach((e,i)=>{e.className='window'+(a[i]?' lit':'');e.ariaLabel=a[i]?'ანთებული':'ჩამქრალი'})
+if(a.every(Boolean)){els.forEach(e=>e.onclick=null);clearGame()}else{$('action').innerHTML='<button id="one">ერთი ნაბიჯი</button>';$('one').onclick=()=>els[[...moves][0]].click()}}paint()}
+function thread(){
+mission('წითელი ძაფი','შეაერთე სამაგრები მონიშნული ხაზებით. გაიარე ყველა ხაზი მხოლოდ ერთხელ. დაიწყე ქვედა კუთხიდან.',3)
+let pts=[[18,83],[82,83],[82,41],[18,41],[50,12]],edges=[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3],[3,4],[4,2]],path=[],used=[]
+let b=$('board');b.classList.add('thread')
+function draw(){let last=path.at(-1);b.innerHTML='<svg viewBox="0 0 100 100">'+edges.map(([x,y],i)=>'<path d="M'+pts[x].join(' ')+' L'+pts[y].join(' ')+'" stroke="'+(used.includes(i)?'#ff4932" stroke-width="2.5':'#f5cd95" stroke-dasharray="2 2')+'"/>').join('')+'</svg>'
+pts.forEach(([x,y],i)=>{let el=document.createElement('button');el.style.left=x+'%';el.style.top=y+'%';el.textContent=i===last?'✦':'•';if(i===last)el.className='active';b.append(el)
+el.onclick=()=>{if(used.length===8)return;let j=edges.findIndex(pair=>pair.includes(i)&&pair.includes(last));if(last==null&&i>1)return;if(last!=null){if(i===last||j<0||used.includes(j))return;used.push(j)}path.push(i);fx();draw()}})
+if(used.length===8)return clearGame()
+$('action').innerHTML='<div class="row"><button id="undo">↶ უკან</button><small>'+used.length+' / 8</small><button id="restart">თავიდან</button></div>'
+$('undo').onclick=()=>{path.pop();used.pop();draw()};$('restart').onclick=()=>{path=[];used=[];draw()}}
+draw()}
+</script>
+<script>
+if(state.edition!==2){state.edition=2;phase=0;state.locks=[];save()}
+</script><style>
+#screen .fresh{position:absolute;inset:0;background:linear-gradient(#03bdda 0%,#59cdf5 44%,#126163 79%,#05272e)}
+.splash{position:absolute;inset:7% 0 auto;height:70%;background:url(cover.webp) center top/100% min(150cqw,78cqh) no-repeat;mask-image:linear-gradient(transparent,black 5%,black 82%,transparent)}
+nav.brand{top:max(1.4cqh,env(safe-area-inset-top))}nav.brand b{font:5.3cqw g;color:#fff3bf;background:linear-gradient(#a72f15,#761610);border:2px solid #ffdf78;box-shadow:0 3px #602113;line-height:1.1;padding:1.1cqw 7cqw}
+nav.brand button,.fresh button:not(.gold){background:linear-gradient(#166481,#073552);border-color:#aeeffa;box-shadow:0 3px #062238,inset 0 2px 2px #bbffff52}
+.fresh .foot{bottom:max(2.1cqh,env(safe-area-inset-bottom));gap:1.1cqh}
+.fresh .gold{border-radius:30px;min-height:7cqh;padding:1.3cqh;background:linear-gradient(#ffed88,#ffb019);border:2px solid #fff5bc;font-size:5.3cqw}
+.fresh small{font-size:3.25cqw;color:#fff8d8;text-shadow:0 1px 4px #000}
+.dock{display:grid;grid-template-columns:1fr 1fr;gap:1cqh 2cqw;width:92%}
+.dock button{font-size:3.65cqw;padding:.8cqh 1cqw;min-height:5.4cqh}
+.scrollcard{max-height:81cqh}
+.friend,.portraitline{display:flex;align-items:center;width:100%;gap:3cqw;text-align:left;text-decoration:none;padding:2cqw;border-radius:14px;background:#08231e;border:1px solid #deae5255;font-weight:700;color:#fff1c8}
+.friend img{width:12cqw;height:12cqw;border-radius:12px;object-fit:contain}
+.friend em{margin-left:auto;color:#f7c85b;font-style:normal;font-size:5cqw}
+.pface{display:block;background-image:url(firals.webp);background-size:300% 100%;aspect-ratio:2/3;width:14cqw;flex-shrink:0;box-shadow:inset 0 0 0 2px #e7bc73;border-radius:9px}
+.pface.large{width:min(54cqw,23cqh);border-radius:16px}
+.portraitline:disabled{opacity:1;color:#dcc9a4}
+.portraitline:disabled .pface{background-image:none;background-color:#422820;display:grid;place-items:center;font:7cqw g}
+progress{width:95%;height:1.3cqh;accent-color:#ffd476}
+#award{position:absolute;top:10%;left:4%;width:92%;z-index:6;padding:3cqw;background:#6a260d;border:2px solid gold;border-radius:15px;box-shadow:0 6px 15px #0006;font-weight:800;pointer-events:none}
+#app.calm #particles,#app.eco #particles{display:none}
+#app.calm .hero,#app.calm .card{animation:none}
+.eco .hero{filter:none}.eco button{box-shadow:none}
+</style>
+<script>
+    const entries=[['დღენი','partner-diary.svg','https://play.google.com/store/apps/details?id=ge.weeklyplus.app'],['GEORGIA','partner-georgia.png','https://play.google.com/store/apps/details?id=com.piraligame.georgia'],['Georgian Gamers Guild','ggg-community.webp','https://www.facebook.com/share/1CSoCh1do5/'],['Georgian Digital Guild','gdg-community.svg','https://www.facebook.com/share/g/19th8bpLWm/'],['PIRALI','pirali-play-icon-512.png','https://www.facebook.com/share/1DNG9eBmJs/']];
+const people=[
+['სიმონა დოლიძე','ამაღლება • გურია','სიმონა 1885 წელს სოფელ ამაღლებაში დაიბადა. ახალგაზრდობაში ბათუმში გადავიდა და ნავსადგურში მუშაობდა. მოგვიანებით იგი გურიის ერთ-ერთი ცნობილი ფირალი გახდა.','https://geonecropol.ge/simona-dolize/'],
+['დათიკო შევარდნაძე','ასკანა • გურია','დათიკო 1875 წელს ასკანაში დაიბადა. იგი გურული ფირალი და რევოლუციონერი იყო. 1909 წელს ვანისქედში დაიღუპა.','https://mematiane.ge/product-details.php?id=5134'],
+['მელქისედეკ გუნთაიშვილი','გურიის ზეპირი ისტორიები','„გურიის მოამბეში“ ჩაწერილი გადმოცემის თანახმად, მელქისედეკის ფირალობის ამბები ორ ეპოქას მოიცავს. ის ჯერ მეფის ხელისუფლებას ებრძოდა, შემდეგ კი საბჭოთა ხელისუფლებას.','https://guriismoambe.com/archives/93394']]
+function unlocked(){return Math.min(people.length,Math.floor(state.rounds/10))}
+function reward(){
+let id=n+'-'+phase
+if(state.paid===id)return
+state.paid=id;state.rounds++;save()
+if(state.vibrate)navigator.vibrate?.(35)
+if(state.rounds%10||state.rounds>people.length*10)return
+let note=document.createElement('aside');note.id='award';note.setAttribute('role','status');note.textContent='★ გალერეაში გაიხსნა • '+people[unlocked()-1][0]
+app.append(note);setTimeout(()=>note.remove(),3300)
+}
+function home(){
+view('<div class="fresh"><div class="splash"></div><div class="foot">'+btn(state.best===6&&phase===4?'აირჩიე თავი　›':n||phase?'გაგრძელება　›':'თამაშის დაწყება　›',state.best===6&&phase===4?'route()':'play()','gold')+'<small>სატესტო ვერსია　•　11 თამაში　•　18 ტური</small><div class="dock">'+btn('გზის რუკა','route()')+btn('გალერეა　'+unlocked()+'/3','gallery()')+btn('პარამეტრები','settings()')+btn('პარტნიორები','partnersPage()')+'</div></div></div>')
+$('nav').className='brand';$('nav').querySelector('b').textContent='ფირალი'
+}
+function partnersPage(){
+view(card('<h2>ჩვენი პარტნიორები</h2>'+entries.map(([name,img,url])=>'<a class="friend" target="_blank" rel="noopener noreferrer" href="'+url+'"><img src="../assets/icons/'+img+'" alt="">'+name+'<em>↗</em></a>').join('')),'ფირალი')
+}
+function applyPrefs(){app.classList.toggle('calm',!!state.calm);app.classList.toggle('eco',!!state.eco)}
+function toggle(k){state[k]=!state[k];applyPrefs();save();if(k==='sound')fx();if(k==='vibrate'&&state[k])navigator.vibrate?.(50);settings()}
+function settings(){
+view(card('<h2>პარამეტრები</h2>'+[['sound','ხმოვანი ეფექტები'],['vibrate','ვიბრაცია'],['eco','გრაფიკა'],['calm','მოძრაობის შემცირება']].map(([k,s])=>btn('<span>'+s+'</span><small>'+(k==='eco'?state.eco?'მსუბუქი':'სრული':state[k]?'ჩართული':'გამორთული')+'</small>',"toggle('"+k+"')",'line')).join('')+btn('ფაქტების რვეული','book()','line')+btn('ჩვენი პარტნიორები','partnersPage()','line')+'<p class="note">პროგრესი ამ ბრაუზერში ინახება.</p>'),'ფირალი')
+$('nav').lastChild.onclick=()=>toggle('sound')
+}
+function face(i,large=false){return '<span class="pface '+(large?'large':'')+'" style="background-position:'+i*50+'% center"></span>'}
+function gallery(){
+let u=unlocked()
+view(card('<h2>ფირალების გალერეა</h2><small>'+state.rounds+' გავლილი ტური • '+u+' / 3 ბარათი</small><progress max="10" value="'+(u===3?10:state.rounds%10)+'"></progress><p>'+(u===3?'სამივე პორტრეტი გახსნილია!':'შემდეგ ბარათამდე დარჩა '+(10-state.rounds%10)+' ტური')+'</p>'+people.map(([name,loc],i)=>'<button class="portraitline" '+(i<u?'onclick="portrait('+i+')"':'disabled')+'>'+(i<u?face(i):'<span class="pface">?</span>')+'<span>'+(i<u?name:'დახურული ბარათი')+'<br><small>'+(i<u?loc+'　›':(i+1)*10+' ტური')+'</small></span></button>').join('')+'<p class="note">ყოველი 10 მოგებული ტური ერთ პორტრეტს ხსნის. განმეორებით გავლაც ითვლება.</p>'),'კოლექცია')
+}
+function portrait(i){
+if(i>=unlocked())return
+let [name,loc,story,url]=people[i]
+view(card(face(i,true)+'<small>მხატვრული ილუსტრაცია</small><h3>'+name+'</h3><small>'+loc+'</small><p>'+story+'</p><a target="_blank" rel="noopener noreferrer" href="'+url+'">წყარო　↗</a>'),'გალერეა','gallery()')
+}
+if(!Number.isInteger(state.rounds)){state.rounds=state.best*3+(n===state.best?Math.min(2,Math.max(0,phase-1)):0);state.paid='';save()}
+applyPrefs();location.hash==='#gallery'?gallery():home()
+</script>
+<link rel="stylesheet" href="puzzles31.css?v=320web1"><script src="puzzles31.js?v=310update1"></script></html>
