@@ -85,7 +85,7 @@ function start(id){
  page(card31('<small>'+current.emoji+' • პაზლი '+id+' / 101</small><h2>'+esc(current.name.split(' • ')[0])+'</h2><small>'+esc(current.name.split(' • ')[1]||'გურია')+'</small><p id="p31msg"></p><p id="p31feedback" role="status" style="color:#ffc884;margin:0;min-height:1.2em"></p><div id="p31board"></div><div class="p31actions">'+btn(parent.PiraliAds31?.native?'▶ რეკლამა • 1 მინიშნება':'💡 მინიშნება','Puzzle31.reward()')+btn('↻ თავიდან','Puzzle31.start('+id+')')+'</div><p class="p31hint" id="p31hint" hidden></p>'),'ფირალის 101 აბდლური თამაში','Puzzle31.route()');
  board=document.getElementById('p31board');const r=rc(id*59189+301),v=current.v||0,f=current.f;
  if(current.culture){const q=culture35.get(id);document.getElementById('p31msg').insertAdjacentHTML('beforebegin','<img class="p31topic" src="'+esc(q.pic)+'" alt="">');mc(q.q,q.a,q.ans,q.fact,r);return}
-  if(current.quiz!==undefined){const [q,a,ans,h]=quizzes[current.quiz];const pic=cards[current.quiz]?.pic; if(pic)document.getElementById('p31msg').insertAdjacentHTML('beforebegin','<img class="p31topic" src="history/'+esc(pic)+'" alt="">');mc(q,a,ans,h,r);return}
+  if(current.quiz!==undefined){const [q,a,ans,h]=quizzes[current.quiz];const pic=['simona.jpg','simona.jpg','simona.jpg','simona.jpg','simona.jpg','datiko.jpg','mekhuzla-darchia.jpg','group.jpg','gunta.jpg','simona.jpg'][current.quiz]; if(pic)document.getElementById('p31msg').insertAdjacentHTML('beforebegin','<img class="p31topic" src="history/'+esc(pic)+'" alt="">');mc(q,a,ans,h,r);return}
  const sym=shuffle(signs,r);
  switch(f){
  case 0:{let a=3+v*2+Math.floor(r()*5),d=2+v,t=a+d*4;mc([a,a+d,a+d*2,a+d*3,'?'].join(' • '),[t,t+1,t-d,t+d],0,'ყოველ ნაბიჯზე ემატება '+d+'.',r);break}

@@ -31,7 +31,7 @@
  const visible=()=>{
    const doc=watchFrame();
    if(document.hidden)return false;
-    if([...document.querySelectorAll('[aria-modal="true"]')].some(displayed))return false;
+    if([...document.querySelectorAll('[aria-modal="true"]:not(#mini3)')].some(displayed))return false;
     if(document.querySelector('#pirali-story-map,#pirali-full-overlay,#pirali-video-intro,#pirali-name-overlay,#pirali-identity-overlay,#pirali-name-registration,#pirali-privacy-overlay,#pirali-partners-overlay,#pirali-exit-dialog,#pirali-backup-overlay'))return false;
    if(displayed(document.querySelector('#lb-overlay'))||displayed(document.querySelector('#pirali-stats-overlay'))||displayed(document.querySelector('#pirali-settings-overlay'))||document.querySelector('#collection32,#scoreHub31'))return false;
    const mini=document.querySelector('#mini3');
