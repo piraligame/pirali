@@ -16,3 +16,13 @@
 .p31home .foot{bottom:max(2.1cqh,env(safe-area-inset-bottom))!important}
 .p31topic{width:100%;max-height:14cqh;object-fit:cover;border:1px solid #e6c477;border-radius:12px;flex-shrink:0}
 .p31card .p31fact{font-size:3.8cqw;padding:2cqw;background:#f9e6b6;color:#462b18;border-radius:10px;text-align:left}
+
+/* 3.5.4: error feedback and optional, explicitly disclosed rewarded hint. */
+#wrong31{position:absolute;inset:0;z-index:32;background:#06141deb;display:grid;place-items:center;padding:5cqw;overscroll-behavior:contain}
+#wrong31 section{width:min(100%,85cqw);max-height:90%;overflow:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.3cqh;padding:4cqw;background:linear-gradient(145deg,#354f4a,#143136);border:2px solid #e5b76d;border-radius:22px;box-shadow:0 12px 45px #0008}
+#wrong31 .wrong31icon{display:grid;place-items:center;width:14cqw;height:14cqw;border-radius:50%;background:#7f3430;color:#ffe5de;border:2px solid #f7a895;font-size:9cqw;font-weight:900}
+#wrong31 h2{color:#ffd6a1;font-size:7cqw;margin:0}#wrong31 p{color:#fff2ce;font-size:4cqw;margin:0;line-height:1.5}
+#wrong31 #wrong31status{font-size:3.6cqw;color:#cfe4d8;padding:1cqw}
+#wrong31 button{width:100%;min-height:11cqw;font-size:4.2cqw}
+#wrong31 #wrong31retry{background:linear-gradient(#4c8678,#245447);border:1px solid #9ed2b6;color:#fff9e4}
+#wrong31 button:disabled{opacity:.55}
