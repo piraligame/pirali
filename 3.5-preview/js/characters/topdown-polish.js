@@ -187,10 +187,6 @@ function topdownPerson(type,x,y,angle,speed,weapon,opts={}){
  if(motion?.kick>0){
    seg(-6,7,6,7+motion.kick,'rgba(235,210,157,'+(.12+motion.kick*.3)+')',.8);
  }
- if(motion?.flash>0&&weapon!=='sword'){
-   const k=motion.flash;
-   ellipse(19,-29,2.3*k,3.6*k,'rgba(255,217,105,'+(.7*k)+')');
- }
  window.piraliDress(ctx,type,lean);
  // Keep animated original weapons and arms; no painted static grip.
  if(opts.rage){seg(-11,7,-6,15,'#d4423c',1.2);seg(11,7,6,15,'#dd5349',1.2);}
@@ -203,6 +199,8 @@ drawPlayer=function(){
  const speed=Math.hypot(P.vx,P.vy);
  const motion=window.PiraliAlphaMotion?.enabled()?
   window.PiraliAlphaMotion.sample(P,'simona',P.ang,speed,shootCD,swordOn):null;
+ // A shot uses its real aim angle immediately; body and gun rotate together.
+ if(motion&&PiraliFX.recoil()>.0&&!swordOn)motion.angle=P.ang;
  // Approved for Alpha 0.14: KEEP the exact Alpha 0.13 character body/face/chokha.
  // The original weapon is suppressed inside originalPlayer ONLY while Study D is enabled.
  // New Mauser, sword and shotgun animation is drawn on top AFTER the original 0.13 polish.

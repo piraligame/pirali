@@ -98,7 +98,7 @@ function shoot(){
   const bx=P.x+Math.cos(ang)*(P.r+5),by=P.y+Math.sin(ang)*(P.r+5);
   bullets.push({x:bx,y:by,vx:Math.cos(ang)*BSPD,vy:Math.sin(ang)*BSPD,fp:true,alive:true,life:115});
   PiraliFX.shoot(bx,by,ang);
-  for(let i=0;i<6;i++) spawnPart(P.x+Math.cos(ang)*35-Math.sin(ang)*10,P.y+Math.sin(ang)*35+Math.cos(ang)*10,Math.cos(ang+(Math.random()-.5)*.9)*(2+Math.random()*4),Math.sin(ang+(Math.random()-.5)*.9)*(2+Math.random()*4),8,Math.random()>.5?'#ffdd44':'#ff9900',2+Math.random()*2);
+
 }
 
 function swordSwing(){

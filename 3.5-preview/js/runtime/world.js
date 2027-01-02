@@ -1,4 +1,4 @@
-const WW=2000,WH=3800,CHURCH_X=WW/2,CHURCH_Y=120;
+const WW=1600,WH=3800,CHURCH_X=WW/2,CHURCH_Y=120;
 const SPD=1.42,BSPD=6.8,CAM_EASE=0.075;
 const DASH_FORCE=7.5,DASH_DUR=12,DASH_COOLDOWN=72;
 // Vertical camera target: Simona at 70% of the visible field, with 30% below
@@ -97,7 +97,7 @@ function genWorld(){
   for(let i=0;i<totalSteps;i++){
     ppy-=weights[i]*scale;
     const steerFrac=Math.max(0,(i-(totalSteps-3))/2);
-    ppx+=(Math.random()-.5)*270*(1-steerFrac);
+    ppx+=(Math.random()-.5)*216*(1-steerFrac);
     ppx+=(CHURCH_X-ppx)*steerFrac;
     ppx=Math.max(210,Math.min(WW-210,ppx));
     path.push({x:ppx,y:ppy});
@@ -109,7 +109,7 @@ function genWorld(){
   // Trees — variety depends on environment
   const isDesert=env.ground==='desert';
   const isNight=env.ground==='night';
-  for(let i=0;i<360;i++){
+  for(let i=0;i<288;i++){
     const tx=40+Math.random()*(WW-80),ty=220+Math.random()*(WH-380);
     if(dpth(tx,ty)>114&&Math.hypot(tx-CHURCH_X,ty-CHURCH_Y)>430){
       let kind,sz;

@@ -24,14 +24,9 @@ const PiraliFX=(function(){
     }
   }
   function shoot(x,y,angle,longGun=false){
-    const offset=longGun?5.5:10.4,dist=longGun?49:35;
-    x=P.x+Math.cos(angle)*dist-Math.sin(angle)*offset;
-    y=P.y+Math.sin(angle)*dist+Math.cos(angle)*offset;
- 
+    // Recoil is the actual firing signal. The glow is drawn by the rendered
+    // weapon itself, not by an independent floating world effect.
     recoil=1;
-    add('muzzle',x,y,angle,reduced?4:10);
-    add('muzzle-ray',x,y,angle,reduced?3:7);
-    add('casing',x-Math.cos(angle)*9,y-Math.sin(angle)*9,angle,reduced?9:18);
   }
   function sword(x,y,angle,combo){
     add('sword',x,y,angle,reduced?6:21,combo?1:0);

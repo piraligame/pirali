@@ -15,7 +15,18 @@ function seg(c,x1,y1,x2,y2,color,w=1){
  c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);
  c.strokeStyle=color;c.lineCap='round';c.lineWidth=w;c.stroke();
 }
-function mauser(c,hand,kick,sway,glow){
+// One flash in weapon-local coordinates; it originates exactly at the barrel lip.
+function muzzle(c,end,flash){
+ const a=Math.max(0,Math.min(1,flash)),length=5+8*a;
+ c.save();c.translate(0,end);c.globalAlpha*=a;
+ const g=c.createRadialGradient(0,-1,0,0,-1,5+2*a);
+ g.addColorStop(0,'#fff8d6');g.addColorStop(.4,'#ffd16a');g.addColorStop(1,'rgba(255,136,28,0)');
+ c.fillStyle=g;c.beginPath();c.arc(0,-1,5+2*a,0,TAU);c.fill();
+ poly(c,[[0,0],[-2.8,-3.5],[0,-length],[2.8,-3.5]],'#ffca59');
+ poly(c,[[0,0],[-1.2,-2.4],[0,-length*.72],[1.2,-2.4]],'#fff6cc');
+ c.restore();
+}
+function mauser(c,hand,kick,sway,glow,flash){
  c.save();c.translate(hand[0],hand[1]);c.rotate((window.PiraliClassicArt151===true ? .34+sway*.12 : sway*.06)-kick*.19);
  // Grip is firmly attached to right hand. Muzzle points forward (-Y).
  poly(c,[[-2.7,2.7],[3,2.7],[3.8,-6.7],[-3.8,-6.7]],'#221b18',C.edge,.75);
@@ -28,17 +39,13 @@ function mauser(c,hand,kick,sway,glow){
  poly(c,[[-2.7,-21.7],[2.7,-21.7],[2.7,-24.3],[-2.7,-24.3]],'#22282c','#141719',.65);
  seg(c,-1.1,-24.2,1.1,-24.2,'#c4c6bd',.7);
  poly(c,[[-1.4,-5],[1.4,-5],[1.4,-8],[-1.4,-8]],'#1c1c1b');
- if(window.PiraliClassicArt151!==true)oval(c,1,.5,2.5,2.7,'#c99669');
- if(kick>.34&&glow){
-  c.fillStyle='rgba(255,198,92,'+(.68*kick)+')';
-  poly(c,[[0,-24],[2,-29],[0,-36],[-2,-29]],'rgba(255,220,114,'+(.75*kick)+')');
-  oval(c,0,-25,1.6,2.3,'#fff1c8');
- }
+ if(!window.fastArt?.()&&window.PiraliClassicArt151!==true)oval(c,1,.5,2.5,2.7,'#c99669');
+ if(flash>0&&glow)muzzle(c,-24.3,flash);
  c.restore();
 }
-function shotgun(c,hand,kick,sway,glow){
+function shotgun(c,hand,kick,sway,glow,flash){
  c.save();c.translate(hand[0],hand[1]);c.rotate(sway*.033-kick*.105);
- if(window.PiraliClassicArt151!==true){
+ if(!window.fastArt?.()&&window.PiraliClassicArt151!==true){
   poly(c,[[-3,-5],[3,-5],[1,8],[-4,13],[-7,11],[-4,5]],'#956441','#332219',1);
   // Left arm crosses the chest to support the fore-end.
   seg(c,-15,5,-13,-4,'#351a15',5);
@@ -52,14 +59,11 @@ function shotgun(c,hand,kick,sway,glow){
  seg(c,-.8,-34,-.8,-14,'#adb7b2',.7);
  seg(c,2.4,-32,2.4,-15,'#292c30',1);
  poly(c,[[-3,-36],[3,-36],[3,-38],[-3,-38]],'#22272b');
- if(window.PiraliClassicArt151!==true){
+ if(!window.fastArt?.()&&window.PiraliClassicArt151!==true){
   oval(c,-2,-15,2.6,2.1,'#bd865d');
   oval(c,1,-2,2.5,2.8,'#c99669');
  }
- if(kick>.3&&glow){
-  oval(c,0,-39,3.3,4.8,'rgba(255,206,99,'+(kick*.6)+')');
-  oval(c,0,-42,1.65,3.4,'#fff1c8');
- }
+ if(flash>0&&glow)muzzle(c,-38,flash);
  c.restore();
 }
 function blade(c,hand,yaw,attack,progress,glow){
@@ -88,34 +92,29 @@ function draw(c,{x=0,y=0,angle=-Math.PI/2,speed=0,
  const step=Number.isFinite(motion?.step)?motion.step:Math.sin(time*.008);
  const swing=step*speedK*(run?1:.77);
  const bob=Number.isFinite(motion?.bob)?clamp(motion.bob,-1,3):moving?Math.abs(step)*2.1:0;
- const kick=clamp(Number.isFinite(motion?.kick)?motion.kick:shoot?.85:0,0,1);
+ const flash=weapon==='sword'?0:clamp(PiraliFX.recoil(),0,1);
+ const kick=clamp(Math.max(Number.isFinite(motion?.kick)?motion.kick:0,flash),0,1);
  const lean=Number.isFinite(motion?.lean)?motion.lean:swing*.045;
  const facing=Number.isFinite(motion?.angle)?motion.angle:angle;
  const activeSword=sword||weapon==='sword';
  const t=clamp(1-(Number(swordT)||0)/22,0,1),ease=t*t*(3-2*t);
  const yaw=activeSword?-1.30+ease*2.60:0;
- const rightWrist=activeSword?pt(16+Math.sin(yaw)*5.1,-11-Math.cos(yaw)*3.1):
+ // Coordinates of the original fist in the 384x384 hero atlas.
+ const fast=window.fastArt?.(),rightWrist=fast?pt((315/384-.5)*48,(85/384-.47)*51):
+  activeSword?pt(16+Math.sin(yaw)*5.1,-11-Math.cos(yaw)*3.1):
   weapon==='shotgun'?pt(5.5,-10.2+kick*3.5):pt(10.4+swing*1.05,-11.4+kick*3.6);
  c.save();c.translate(x,y);c.rotate(facing+Math.PI/2+lean);
- c.translate(0,-bob*.68);
- if(window.fastArt?.()){
-   // Render actual joint chains in the SAME transform as each equipped weapon.
-   const skin=window.piraliSkin31,coat=({forest:'#3e7547',shadow:'#414a75',gold:'#98743c',santa:'#a83b35',green:'#35734d'})[skin]||'#453326';
-   const idle=moving?0:Math.sin(time*.003)*.55,stepSwing=swing*3.1;
-   const wrist=rightWrist;
-   const q=weapon==='shotgun'?swing*.033-kick*.105:0;
-   const support=weapon==='shotgun'?[wrist[0]-2*Math.cos(q)+15*Math.sin(q),wrist[1]-2*Math.sin(q)-15*Math.cos(q)]:[-10.8+swing*1.25,1.0-stepSwing+idle];
-   const arm=(sx,sy,ex,ey,wx,wy)=>{
-    seg(c,sx,sy,ex,ey,'#21180f',6.6);seg(c,ex,ey,wx,wy,'#20170e',6.3);
-    seg(c,sx,sy,ex,ey,coat,5.1);seg(c,ex,ey,wx,wy,coat,4.9);
-    seg(c,ex-.3,ey-.4,wx-.4,wy-.4,'#ad7b4c',.9);oval(c,wx,wy,2.4,2.7,'#b17b51');
-   };
-   arm(-9.5,-7.5,-13.4+swing*.65,-2.6-stepSwing*.45,support[0],support[1]);
-   arm(9.2,-7.5,13.7+swing*.75,-5.1+stepSwing*.42,wrist[0],wrist[1]);
-  }
+ if(fast){
+  // Match the cached atlas's exact gait transform, keeping the grip and barrel attached.
+  const phase=Number.isFinite(motion?.phase)?motion.phase:frame*.22;
+  const stride=moving?((Math.floor(phase*6/Math.PI)%12)+12)%12:-1;
+  const theta=stride>=0?stride*Math.PI/6:0,gait=stride>=0?Math.sin(theta):0,opposite=stride>=0?Math.cos(theta):0;
+  c.scale(1.01,1.01);c.translate(0,-(motion?.bob||0)*.65);
+  c.transform(1,.013*gait,-.046*opposite,1,gait*.45,0);
+ }else c.translate(0,-bob*.68);
   if(activeSword)blade(c,rightWrist,yaw,true,t,glow);
- else if(weapon==='shotgun')shotgun(c,rightWrist,kick,swing,glow);
- else mauser(c,rightWrist,kick,swing,glow);
+ else if(weapon==='shotgun')shotgun(c,rightWrist,kick,swing,glow,flash);
+ else mauser(c,rightWrist,kick,swing,glow,flash);
  c.restore();
 }
 window.PiraliHybrid014=Object.freeze({

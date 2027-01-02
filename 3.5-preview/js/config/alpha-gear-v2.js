@@ -101,8 +101,6 @@ const PiraliAlphaGear=(function(){
    }
    if(typeof playGunshot==='function')playGunshot();
    if(typeof PiraliFX!=='undefined'){PiraliFX.shoot(x,y,angle,true)}
-   if(typeof spawnPart==='function')for(let k=0;k<11;k++)
-     spawnPart(P.x+Math.cos(angle)*48-Math.sin(angle)*5.5,P.y+Math.sin(angle)*48+Math.cos(angle)*5.5,Math.cos(angle)*3+Math.random()-0.5,Math.sin(angle)*3+Math.random()-0.5,12,k%2?'#eac284':'#ffb437',2+Math.random()*2);
    return true;
  }
  function updateUI(){

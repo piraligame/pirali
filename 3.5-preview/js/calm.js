@@ -142,14 +142,9 @@ function actor(type,phase,weapon,action,skin=window.piraliSkin31){
   dot(c,side*6-.5,ankle-.8,2.6,3.4,'#554a3e',side*.10+step*.11);
  }
  // The original painted atlas remains the torso/head. A cached cloth pass gives genuine alternating folds.
- c.imageSmoothingQuality='high';c.shadowColor='#110e09';c.shadowBlur=2;c.shadowOffsetY=1;
+ c.imageSmoothingQuality='high';c.shadowColor=hero?'transparent':'#110e09';c.shadowBlur=hero?0:2;c.shadowOffsetY=hero?0:1;
  c.save();c.transform(1,.013*gait,-.046*opposite,1,gait*.45,0);
- if(hero){
-   // Only the hood/torso are painted. The old atlas wrists were fixed in one pose.
-   const points=[[.31,.04],[.63,.02],[.69,.25],[.76,.34],[.74,.48],[.71,.62],[.75,.79],[.59,.99],[.36,.99],[.24,.85],[.23,.65],[.19,.51],[.22,.35],[.30,.25]];
-   c.beginPath();points.forEach(([u,v],i)=>i?c.lineTo((u-.5)*w,(v-.47)*h):c.moveTo((u-.5)*w,(v-.47)*h));c.closePath();c.clip();
-  }
-  c.drawImage(atlas,col%2*384,col>1?384:0,384,384,-w*.5,-h*.47,w,h);c.restore();c.shadowColor='transparent';c.shadowBlur=0;
+ c.drawImage(atlas,col%2*384,col>1?384:0,384,384,-w*.5,-h*.47,w,h);c.restore();c.shadowColor='transparent';c.shadowBlur=0;
  for(const side of [-1,1]){
   const dx=side*(hero?8.4:7.2)+gait*.75,dy=11+gait*side*1.3;
   c.beginPath();c.moveTo(side*5,6);c.quadraticCurveTo(dx+side*3,dy,dx,dy+4);c.quadraticCurveTo(side*4+gait,dy+2,side*2,7);c.closePath();c.fillStyle=coat;c.fill();
